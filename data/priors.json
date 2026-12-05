@@ -231,6 +231,114 @@
       "source_title": "Enterprises Embrace Open Weights but Infrastructure Sellers Profit Most",
       "source_url": "https://futurumgroup.com/insights/enterprises-embrace-open-weights-but-infrastructure-sellers-profit-most/",
       "caveat": "Uses a different denominator from futurum_open_weight_production. The two are not reconcilable from published material."
+    },
+    {
+      "id": "mckinsey_ai_high_performers",
+      "value": 0.06,
+      "unit": "share",
+      "ttl_class": "outcome_point_in_time",
+      "as_of": "2026-08-25",
+      "population": "McKinsey Global Survey 2026 respondents",
+      "claim": "AI high performers, defined as attributing at least 5% EBIT impact to AI and reporting significant value, are 6% of respondents, unchanged from 2025.",
+      "source_title": "The state of AI in 2026: On the road to ROI",
+      "source_url": "https://www.mckinsey.com/no/our-insights/the-state-of-ai",
+      "caveat": "The definition is McKinsey's own. Unchanged year on year despite rising adoption."
+    },
+    {
+      "id": "mckinsey_large_orgs_scaling_agents",
+      "value": 0.4,
+      "unit": "share",
+      "ttl_class": "outcome_point_in_time",
+      "as_of": "2026-08-25",
+      "population": "McKinsey respondents at organisations with annual revenue above US$1 billion",
+      "claim": "40% of large organisations report scaling AI agents, up from 27% a year earlier; smaller organisations remained flat at 22%.",
+      "source_title": "The state of AI in 2026: On the road to ROI",
+      "source_url": "https://www.mckinsey.com/no/our-insights/the-state-of-ai",
+      "caveat": "The gap between large and small organisations widened rather than closed."
+    },
+    {
+      "id": "mckinsey_high_performers_redesign_workflows",
+      "value": 0.75,
+      "unit": "share",
+      "ttl_class": "outcome_point_in_time",
+      "as_of": "2026-08-25",
+      "population": "AI high performers in the McKinsey 2026 survey",
+      "claim": "Nearly three-quarters of high performers report fundamentally redesigning workflows because of AI use, up from 55% a year earlier; only about one-quarter of other respondents do so.",
+      "source_title": "The state of AI in 2026: On the road to ROI",
+      "source_url": "https://www.mckinsey.com/no/our-insights/the-state-of-ai",
+      "caveat": "Self-reported. The gap between the two groups widened year on year."
+    },
+    {
+      "id": "mckinsey_built_instead_of_bought",
+      "value": 0.32,
+      "unit": "share",
+      "ttl_class": "outcome_point_in_time",
+      "as_of": "2026-08-25",
+      "population": "McKinsey 2026 respondents",
+      "claim": "Nearly a third report that their organisation decided against buying one or more software products or features because they could be built internally with agentic coding tools.",
+      "source_title": "The state of AI in 2026: On the road to ROI",
+      "source_url": "https://www.mckinsey.com/no/our-insights/the-state-of-ai",
+      "caveat": "This is the strongest recent evidence on build-versus-buy, and it cuts against the purchase-is-safer finding from MIT NANDA. The two are not reconciled in the published material."
+    },
+    {
+      "id": "checking_demo_to_production_survival",
+      "value": 0.561,
+      "unit": "share",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "72 configurations: six document-heavy workflows in regulated financial services, four model families, three tool configurations, three repeats each; 5,093 scored output elements",
+      "claim": "57 of 72 configurations cleared a demonstration bar and 32 cleared a production bar, a survival rate of 56.1%. 43.9% of configurations that pass a demonstration cannot be placed in production.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "Single-author preprint by an independent researcher, arXiv v1, 10 pages, not peer-reviewed. The author states that real deployed tools differ in retrieval quality, chunking, orchestration, guardrails and human-in-the-loop design, none of which the study controls."
+    },
+    {
+      "id": "checking_review_burden_no_confidence",
+      "value": 1,
+      "unit": "share",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "Same as checking_demo_to_production_survival",
+      "claim": "A tool that states no confidence requires review of 100% of its output, because it offers a reviewer no basis for triage.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "Review burden was estimated out of sample rather than with hindsight. Same preprint caveats."
+    },
+    {
+      "id": "checking_review_burden_cited_confidence",
+      "value": 0.49,
+      "unit": "share",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "Same as checking_demo_to_production_survival",
+      "claim": "Requiring the tool to cite sources and state a confidence reduces the review burden to 49% while holding the residual error tolerance in 17 of 20 configurations.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "Same preprint caveats. The 17-of-20 qualifier matters: the reduction does not hold universally."
+    },
+    {
+      "id": "checking_self_verification_latency",
+      "value": 2.3,
+      "unit": "ratio",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "Same as checking_demo_to_production_survival",
+      "claim": "A self-verification pass costs 2.3 times the latency of the plain configuration, reaches 44%, and is the only configuration that fails to hold the error tolerance.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "A ratio, not a share. Same preprint caveats."
+    },
+    {
+      "id": "rand_leadership_root_cause",
+      "value": 0.84,
+      "unit": "share",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2024-04-01",
+      "population": "Semi-structured interviews with experienced AI practitioners in industry and academia, conducted August to December 2023",
+      "claim": "84% of interviewees cited one or more of five root causes as the primary reason AI projects fail, and failures driven by business leadership decisions and expectations were the most frequent.",
+      "source_title": "The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed",
+      "source_url": "https://www.rand.org/pubs/research_reports/RRA2680-1.html",
+      "caveat": "Fieldwork predates the generative AI wave entirely. The five root causes are structural and still widely cited, but the interview sample cannot speak to agentic or LLM-specific failure modes. No successor study was found."
     }
   ]
 }

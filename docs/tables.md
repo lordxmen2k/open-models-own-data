@@ -25,6 +25,15 @@
 | `wing_open_weight_adoption` | 55% | 2026-10-06 | 129 chief-level officers at an invitation-only summit; 125 answered this question | Not a random sample. C-suite at large enterprises, at a venture firm's invitation-only event. |
 | `futurum_open_weight_production` | 42% | 2026-09-30 | 200 enterprises, Futurum September 2026 drill-down; 83 production users | Predominantly North American; not a random sample. |
 | `futurum_open_weight_metered_share` | 5% | 2026-10-31 | 100 enterprises, Futurum October 2026 AI Tools Pulse | Uses a different denominator from futurum_open_weight_production. The two are not reconcilable from published material. |
+| `mckinsey_ai_high_performers` | 6% | 2026-08-25 | McKinsey Global Survey 2026 respondents | The definition is McKinsey's own. Unchanged year on year despite rising adoption. |
+| `mckinsey_large_orgs_scaling_agents` | 40% | 2026-08-25 | McKinsey respondents at organisations with annual revenue above US$1 billion | The gap between large and small organisations widened rather than closed. |
+| `mckinsey_high_performers_redesign_workflows` | 75% | 2026-08-25 | AI high performers in the McKinsey 2026 survey | Self-reported. The gap between the two groups widened year on year. |
+| `mckinsey_built_instead_of_bought` | 32% | 2026-08-25 | McKinsey 2026 respondents | This is the strongest recent evidence on build-versus-buy, and it cuts against the purchase-is-safer finding from MIT NANDA. The two are not reconciled in the published material. |
+| `checking_demo_to_production_survival` | 56% | 2026-07-25 | 72 configurations: six document-heavy workflows in regulated financial services, four model families, three tool configurations, three repeats each; 5,093 scored output elements | Single-author preprint by an independent researcher, arXiv v1, 10 pages, not peer-reviewed. The author states that real deployed tools differ in retrieval quality, chunking, orchestration, guardrails and human-in-the-loop design, none of which the study controls. |
+| `checking_review_burden_no_confidence` | 100% | 2026-07-25 | Same as checking_demo_to_production_survival | Review burden was estimated out of sample rather than with hindsight. Same preprint caveats. |
+| `checking_review_burden_cited_confidence` | 49% | 2026-07-25 | Same as checking_demo_to_production_survival | Same preprint caveats. The 17-of-20 qualifier matters: the reduction does not hold universally. |
+| `checking_self_verification_latency` | 2.3 | 2026-07-25 | Same as checking_demo_to_production_survival | A ratio, not a share. Same preprint caveats. |
+| `rand_leadership_root_cause` | 84% | 2024-04-01 | Semi-structured interviews with experienced AI practitioners in industry and academia, conducted August to December 2023 | Fieldwork predates the generative AI wave entirely. The five root causes are structural and still widely cited, but the interview sample cannot speak to agentic or LLM-specific failure modes. No successor study was found. |
 
 Sources:
 
@@ -35,6 +44,9 @@ Sources:
 - The Enterprise AI Playbook: Lessons from 51 Successful Deployments: https://digitaleconomy.stanford.edu/app/uploads/2026/03/EnterpriseAIPlaybook_PereiraGraylinBrynjolfsson.pdf
 - 2026: The State of Enterprise AI: https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf
 - State of the Union in Enterprise AI 2026: https://www.wing.vc/state-of-enterprise-ai
+- The state of AI in 2026: On the road to ROI: https://www.mckinsey.com/no/our-insights/the-state-of-ai
+- The Checking Problem: What must be true before AI ships in a regulated firm: https://arxiv.org/html/2607.28666
+- The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed: https://www.rand.org/pubs/research_reports/RRA2680-1.html
 
 ## Rented GPU tier
 

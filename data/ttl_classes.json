@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Single source of truth for time-to-live classes. Every dated claim in data/ names one of these classes. tools/check_asof.py reads only this file, so a class cannot be defined in two places and drift.",
-    "rationale": "A time-to-live reflects how fast the underlying quantity moves, not how convenient a refresh would be. Structural findings about how organisations behave move slowly and are displaced only by a successor study; point-in-time panel figures move quarterly; prices move weekly."
+    "rationale": "A time-to-live reflects how fast the underlying quantity moves, not how convenient a refresh would be. Structural findings about how organisations behave move slowly and are displaced only by a successor study; point-in-time panel figures move quarterly; prices move weekly. A fourth outcome class exists for one-off studies, whose decay is slow but whose fieldwork may be stale in a way a date cannot express; those entries carry the limitation in their caveat field."
   },
   "classes_days": {
     "price": 30,
@@ -10,7 +10,8 @@
     "benchmark": 90,
     "outcome_point_in_time": 180,
     "outcome_structural": 730,
-    "hardware_spec": 365
+    "hardware_spec": 365,
+    "outcome_foundational": 1095
   },
   "class_notes": {
     "price": "Cloud GPU rates move weekly and spread by more than 4x across providers for the same model.",
@@ -19,6 +20,7 @@
     "benchmark": "Inference engine versions move fast enough to invalidate a comparison.",
     "outcome_point_in_time": "Vendor panel figures that are re-surveyed on a quarterly or twice-yearly cadence.",
     "outcome_structural": "Findings about how organisations behave, from a one-off or annual study. Displaced only by a successor study, so a long limit is honest. This is not a licence to ignore them: at 75% of the limit the gate warns, and at the limit it fails.",
-    "hardware_spec": "Vendor datasheets change rarely."
+    "hardware_spec": "Vendor datasheets change rarely.",
+    "outcome_foundational": "A one-off study whose fieldwork may predate the current technology generation. The limit is long because such a study is displaced only by a successor study, but every entry in this class must carry an explicit caveat about the age of its fieldwork."
   }
 }

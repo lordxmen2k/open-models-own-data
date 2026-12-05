@@ -1,6 +1,8 @@
 # open-models-own-data
 
-Evidence layer for a book on when adapting open-weight models to a business's own data works, and when it does not.
+A book on when adapting open-weight models to a business's own data works, and when it does not, together with the evidence layer that tests its claims.
+
+The manuscript and the code live in one repository on purpose. A book that cites a separate evidence repository cannot be cited as a single object, and its claims drift from the code that checks them. The DOI covers the book; the book cites what is here.
 
 This repository is not a curriculum. The technique catalogue for fine-tuning, retrieval-augmented generation, distillation and evaluation is already covered by roughly 25 books published during 2026, by free certified courses, and by more than 160 open-source LLMOps tools. None of that is rebuilt here.
 
@@ -19,12 +21,15 @@ The primary reference target is rented datacentre GPUs. This repository was buil
 ## Layout
 
 ```
+book/          the manuscript (not yet written)
 data/          priors, hardware and inventory, each entry carrying a source URL and an as_of date
 src/           the three modules
 tools/         durability gates: as-of expiry, table generation, editorial contract
 tests/         unit tests for the modules and the gates
 docs/          generated tables, hardware tier, durability conventions, unverified claims
 ```
+
+`ZENODO_METADATA.md` holds the deposit metadata for the reserved DOI, marked provisional until the manuscript exists.
 
 ## Running the gates
 

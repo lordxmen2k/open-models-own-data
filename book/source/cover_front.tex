@@ -1,0 +1,105 @@
+% =====================================================================
+%  Front cover -- The Demonstration Trap
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  The bar graphic is the book's central finding, and its numbers are
+%  read from the same data file the manuscript uses.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\setmainfont{Bitstream Charter}[Ligatures={TeX}]
+\setsansfont{DejaVu Sans}[Ligatures={TeX}]
+\setmonofont{DejaVu Sans Mono}[Ligatures={TeX}]
+
+\input{generated/macros}
+
+\definecolor{ground}{HTML}{0E1319}
+\definecolor{accent}{HTML}{C4622A}
+\definecolor{cool}{HTML}{4E9BB8}
+\definecolor{txt}{HTML}{EDF0F3}
+\definecolor{dim}{HTML}{8E98A4}
+\definecolor{hair}{HTML}{2A3440}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+
+  % ---- ground ----
+  \fill[ground] (current page.south west) rectangle (current page.north east);
+
+  % ---- the two bars: the finding, drawn to scale ----
+  %  72 configurations tested. 57 cleared the demonstration bar.
+  %  32 cleared the production bar.
+  \fill[hair] ([xshift=0.55in,yshift=4.30in]current page.south west)
+             rectangle ([xshift=5.45in,yshift=4.42in]current page.south west);
+  \fill[cool] ([xshift=0.55in,yshift=4.30in]current page.south west)
+             rectangle ([xshift=4.40in,yshift=4.42in]current page.south west);
+  \fill[hair] ([xshift=0.55in,yshift=3.86in]current page.south west)
+             rectangle ([xshift=5.45in,yshift=3.98in]current page.south west);
+  \fill[accent] ([xshift=0.55in,yshift=3.86in]current page.south west)
+             rectangle ([xshift=2.73in,yshift=3.98in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=4.50in]current page.south west)
+    {\fontsize{6.8}{8.2}\selectfont\sffamily 72 CONFIGURATIONS TESTED};
+
+  \node[anchor=south west,inner sep=0,text=cool] at ([xshift=0.55in,yshift=4.06in]current page.south west)
+    {\fontsize{7.4}{9}\selectfont\sffamily\bfseries \prior{checking_demo_bar_cleared} CLEARED THE DEMONSTRATION BAR};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=3.62in]current page.south west)
+    {\fontsize{7.4}{9}\selectfont\sffamily\bfseries \prior{checking_production_bar_cleared} CLEARED THE PRODUCTION BAR};
+
+  % ---- overline ----
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=8.36in]current page.south west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily\bfseries
+     \addfontfeatures{LetterSpace=16}WHAT MUST BE TRUE BEFORE AI SHIPS};
+
+  % ---- title ----
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=7.52in]current page.south west)
+    {\fontsize{31}{34}\selectfont\sffamily\bfseries THE};
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=7.02in]current page.south west)
+    {\fontsize{31}{34}\selectfont\sffamily\bfseries DEMONSTRATION};
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=6.52in]current page.south west)
+    {\fontsize{31}{34}\selectfont\sffamily\bfseries TRAP};
+
+  \fill[accent] ([xshift=0.55in,yshift=6.24in]current page.south west)
+         rectangle ([xshift=5.45in,yshift=6.16in]current page.south west);
+
+  % ---- subtitle ----
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=5.86in]current page.south west)
+    {\fontsize{10.2}{13}\selectfont\sffamily What must be true before an open-weight};
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=5.58in]current page.south west)
+    {\fontsize{10.2}{13}\selectfont\sffamily model runs on your own data};
+
+  % ---- hook ----
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=2.92in]current page.south west)
+    {\fontsize{8.6}{11.4}\selectfont\sffamily\itshape A pilot tests accuracy once, on a friendly input.};
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=2.66in]current page.south west)
+    {\fontsize{8.6}{11.4}\selectfont\sffamily\itshape Production also needs reproducibility, attribution};
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=2.40in]current page.south west)
+    {\fontsize{8.6}{11.4}\selectfont\sffamily\itshape and a confidence signal that carries information.};
+
+  % ---- credits ----
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=1.72in]current page.south west)
+    {\fontsize{7.8}{9.6}\selectfont\sffamily\bfseries THE DECISION, THE DATA, THE MEASUREMENT};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=1.34in]current page.south west)
+    {\fontsize{12.2}{14.5}\selectfont\sffamily\bfseries GERALD ENRIQUE};
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=1.12in]current page.south west)
+    {\fontsize{12.2}{14.5}\selectfont\sffamily\bfseries NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.55in,yshift=0.94in]current page.south west)
+         rectangle ([xshift=1.11in,yshift=0.962in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=0.66in]current page.south west)
+    {\fontsize{7.6}{10}\selectfont\sffamily \textcopyright\ 2026 Gerald Enrique Nelson Mc Kenzie};
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=0.48in]current page.south west)
+    {\fontsize{7.6}{10}\selectfont\sffamily Tico Internet LLC \textperiodcentered\ 2026 First Edition \textperiodcentered\ Apache License 2.0};
+  \node[anchor=south west,inner sep=0,text=cool] at ([xshift=0.55in,yshift=0.30in]current page.south west)
+    {\fontsize{7.6}{10}\selectfont\sffamily DOI 10.5281/zenodo.24864701};
+\end{tikzpicture}
+\end{document}

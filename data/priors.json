@@ -339,6 +339,42 @@
       "source_title": "The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed",
       "source_url": "https://www.rand.org/pubs/research_reports/RRA2680-1.html",
       "caveat": "Fieldwork predates the generative AI wave entirely. The five root causes are structural and still widely cited, but the interview sample cannot speak to agentic or LLM-specific failure modes. No successor study was found."
+    },
+    {
+      "id": "checking_demo_bar_cleared",
+      "value": 57,
+      "unit": "count",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "72 configurations: six document-heavy workflows in regulated financial services, four model families, three tool configurations, three repeats each",
+      "claim": "57 of 72 configurations cleared the demonstration bar.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "A study-design count, not a rate. Same preprint caveats as checking_demo_to_production_survival."
+    },
+    {
+      "id": "checking_production_bar_cleared",
+      "value": 32,
+      "unit": "count",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "Same as checking_demo_bar_cleared",
+      "claim": "32 of 72 configurations cleared the production bar.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "A study-design count, not a rate. Same preprint caveats."
+    },
+    {
+      "id": "checking_demo_to_production_failure",
+      "value": 0.439,
+      "unit": "share",
+      "ttl_class": "outcome_foundational",
+      "as_of": "2026-07-25",
+      "population": "Same as checking_demo_bar_cleared",
+      "claim": "43.9% of configurations that pass a demonstration cannot be placed in production.",
+      "source_title": "The Checking Problem: What must be true before AI ships in a regulated firm",
+      "source_url": "https://arxiv.org/html/2607.28666",
+      "caveat": "DERIVED: the complement of checking_demo_to_production_survival, which the source states as 56.1%. Same preprint caveats."
     }
   ]
 }

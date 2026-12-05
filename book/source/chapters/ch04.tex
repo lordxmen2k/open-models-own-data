@@ -1,0 +1,106 @@
+\chapter{Whether to build at all}
+\label{ch:decision}
+
+The decision to build an AI system on an open-weight model should be made by
+gates, in order, and each gate should be able to stop the work. The gates come
+before the cost model, because a cost model for something you cannot operate
+is a spreadsheet about a hypothetical.
+
+\section{Gate one: is there an owner?}
+
+The largest single reported reason for not adopting open weights is missing
+capability. Among organisations not using open-weight models,
+\prior{futurum_nonusers_lack_skills} said they lacked the self-hosting and
+fine-tuning skills required.
+
+This is a blocking gate, not a risk to be managed. A build with no platform
+team has no owner for model serving, no owner for retrieval quality, no owner
+for evaluation, and nobody to call when a dependency breaks. The failure is
+not that the project will be slow; it is that it will be abandoned mid-way
+with the cost already spent.
+
+\begin{trapbox}{The partial-team exception}
+A single engineer who can serve a model, write an evaluation harness and
+debug a retrieval pipeline is enough for a narrow internal tool. That is not
+a platform team, and it should not be described as one. The gate asks whether
+the operational burden has an owner, not whether the org chart says so.
+\end{trapbox}
+
+\section{Gate two: can the organisation absorb a failed attempt?}
+
+Stanford's study of 51 successful enterprise deployments found that
+\prior{stanford_prior_failure} of them included at least one prior failure
+whose cost never appears in the final return on investment. The successful
+projects are the ones that survived an earlier failure; the failures that
+never reached success are not in the sample at all.
+
+A programme that cannot absorb a failed attempt should not start one. This is
+a warning rather than a block, because the right response may be to scope the
+first attempt so that its failure is cheap.
+
+\section{Gate three: what does the data sensitivity require?}
+
+For regulated data the hosting question is largely settled by the constraint
+rather than by preference. A prompt containing personal data sent to an
+out-of-region endpoint is a transfer under the GDPR, and remote access can
+count as one too. Where the data cannot leave, a self-hosted model is one of
+the few options, and the decision becomes an operating question rather than a
+strategic one.
+
+For public or internal data with no regulatory constraint, the default answer
+should be the cheapest thing that works, which is usually a hosted API. The
+burden of proof sits with the build, not with the purchase.
+
+\section{Gate four: is the workload large enough to matter?}
+
+Self-hosting carries fixed costs that do not scale down: the operational
+attention, the evaluation discipline, the dependency maintenance. Below a
+threshold, those fixed costs dominate and the build is a hobby.
+
+The threshold is workload-dependent and this book will not give you a number,
+because any number would be a guess dressed as a finding. Compute it: take the
+expected volume, price the hosted option, price the self-hosted option
+including the operational time, and compare. Chapter 5 sets out how.
+
+\begin{measurebox}{Run the gates in order}
+\begin{enumerate}
+\item Is there a named owner for serving, retrieval and evaluation? If not,
+stop. The answer is a hosted service.
+\item Can the organisation absorb one failed attempt? If not, scope the first
+attempt so that failure is cheap, or stop.
+\item Does the data have to stay where it is? If yes, self-hosting is one of
+the few options and the decision moves to chapter 6.
+\item Is the volume large enough to justify the fixed operational burden? If
+not, defer.
+\end{enumerate}
+\end{measurebox}
+
+\section{What the gates do not tell you}
+
+The gates filter out the obviously wrong builds. They do not tell you whether
+a build that passes them will succeed, and the base rate for builds that pass
+them is not encouraging: \prior{futurum_inhouse_roi_at_scale} of in-house
+open-weight builds report sustained return at scale.
+
+That number is a share of respondents reporting an outcome, not a probability
+of success, and it should never be multiplied into an expected value. Its use
+is narrower: it tells you that passing the gates is necessary and not
+sufficient, so the rest of this book is about what sufficiency requires.
+
+\begin{keytakeaways}
+\item Gates come before cost. A cost model for an unowned build is fiction.
+\item \prior{futurum_nonusers_lack_skills} of non-users cite missing
+self-hosting and fine-tuning skills. No owner means no build.
+\item \prior{stanford_prior_failure} of successful deployments followed a
+failed attempt. If the organisation cannot absorb one, scope it small or do
+not start.
+\item For regulated data the hosting choice is constrained, not preferred.
+For unconstrained data the burden of proof sits with the build.
+\item Passing the gates is necessary, not sufficient.
+\prior{futurum_inhouse_roi_at_scale} of in-house builds report sustained
+return at scale, and that figure is a share, not a probability.
+\end{keytakeaways}
+
+\ledgernote{The gates are implemented in \code{src/decision} in the
+accompanying repository, with the priors loaded from \code{data/priors.json}.
+See \code{research/failure\_mechanisms.md}.}

@@ -1,6 +1,24 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 *.egg-info/
-build/
 dist/
+
+# LaTeX intermediates. The PDF in book/output and the cover PDFs in
+# book/figures are deliverables and are committed.
+*.aux
+*.log
+*.toc
+*.out
+*.idx
+*.ind
+*.ilg
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+book/source/*.pdf
+
+# Local inspection renders
+.preview/

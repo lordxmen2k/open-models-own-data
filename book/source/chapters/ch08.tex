@@ -1,0 +1,99 @@
+\chapter{Triaging a corpus}
+\label{ch:triage}
+
+Chapter 7 argued that the right first move is classification, not cleaning.
+This chapter is the procedure.
+
+\section{Inventory before anything else}
+
+Take an inventory of the corpus by file type and access status. Do not read the
+content yet. The output is a count per bucket, and the counts are what
+determine the plan.
+
+\begin{center}
+\small
+\begin{tabular}{p{1.5in}p{2.1in}p{1.35in}}
+\toprule
+\tabhead{Bucket} & \tabhead{Examples} & \tabhead{First move} \\
+\midrule
+\tabcell{Machine-readable} & \tabcell{Text, CSV, JSON, markup} & \tabcell{Index and retrieve} \\
+\tabcell{Needs transcription} & \tabcell{Audio, video} & \tabcell{Speech-to-text pass} \\
+\tabcell{Needs recognition} & \tabcell{Images of text, scans} & \tabcell{OCR pass} \\
+\tabcell{Needs layout parsing} & \tabcell{PDF, office documents} & \tabcell{Layout-aware parsing} \\
+\tabcell{Needs code analysis} & \tabcell{Legacy source} & \tabcell{Source analysis and summary} \\
+\tabcell{Blocked} & \tabcell{No permission, no owner, encrypted} & \tabcell{Fix organisationally} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Read the three ratios}
+
+Three numbers come out of the inventory, and each has a decision attached.
+
+\textbf{Readiness ratio}: machine-readable share. Above roughly 70 per cent,
+retrieval over the existing text is the cheapest correct first step, and the
+unlock passes can wait.
+
+\textbf{Unlockable ratio}: the share a model can process. When this dominates,
+the first task is the unlock passes. This is the common case, and it is
+routinely mistaken for a data problem.
+
+\textbf{Blocked ratio}: the share no model can help. Above half, stop. The
+problem is permissions, ownership and access, and no amount of model work
+moves it.
+
+\begin{trapbox}{The bucket that gets misclassified}
+The unlockable bucket is where projects stall, because its contents look
+unusable. A scanned contract, a recorded call, a twenty-year-old codebase: none
+of these is text, and all of them are ordinary inputs to a pass that has a
+measurable cost and a sampleable quality.
+
+The blocked bucket, by contrast, is usually small and always expensive. It
+needs a decision, not a pipeline.
+\end{trapbox}
+
+\section{Order the passes by cost, not by size}
+
+An unlock pass has a cost that scales with volume and a quality that can be
+sampled. That makes it plannable, which a data-cleaning programme is not.
+
+Sample first. Take fifty items from a bucket, run the pass, and have a domain
+expert grade the output. If the quality is not good enough for the use case,
+the pass is the wrong one or the use case is the wrong one, and you have
+learned that for the price of fifty items rather than fifty thousand.
+
+\begin{measurebox}{The sampling rule}
+Fifty items detects a large quality problem. Two hundred gives statistical
+confidence on a difference of a few percentage points. Choose the sample size
+by the size of the effect you need to detect, not by what is convenient.
+
+Grade with one domain expert using binary pass or fail and a written note on
+every failure. A committee produces a compromise score, not a signal.
+\end{measurebox}
+
+\section{Where the triage connects to the rest of the book}
+
+The unlockable bucket is also the raw material for the adaptation techniques in
+chapters 12 and 13. A corpus of unlabelled reference texts can be turned into
+training data by generating and filtering synthetic question-answer pairs,
+selecting hard negatives, and fine-tuning for retrieval. That method requires
+no manual labelling, which is what makes it applicable to the messy corpora
+this chapter describes.
+
+The evaluation discipline in chapter 9 is what tells you whether any of it
+worked. A triage without an evaluation harness is an opinion about a corpus.
+
+\begin{keytakeaways}
+\item Inventory by type and access status before reading content.
+\item Readiness above roughly 70 per cent means retrieve first.
+\item An unlockable-dominated corpus means run the unlock passes, not a
+cleaning programme.
+\item A blocked ratio above half means stop and fix permissions and
+ownership.
+\item Sample fifty items before committing to a full pass, and grade with one
+domain expert.
+\end{keytakeaways}
+
+\ledgernote{The triage is implemented in \code{src/readiness} in the
+accompanying repository. Bucket definitions and the unlock paths are in
+\code{research/failure\_mechanisms.md} and \code{research/evaluation.md}.}

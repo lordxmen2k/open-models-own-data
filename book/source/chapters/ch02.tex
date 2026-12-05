@@ -1,0 +1,77 @@
+\chapter{What the surveys measure}
+\label{ch:surveys}
+
+The adoption numbers and the outcome numbers in this field come from
+different kinds of source, and reading them together as one story produces a
+confident wrong answer. This chapter separates them.
+
+\section{Adoption is real and growing}
+
+Open-weight models are in production at a meaningful share of large
+enterprises, and the share is rising.
+
+\begin{evidencebox}{Adoption, with denominators}
+Wing VC surveyed 129 chief-level officers at an invitation-only summit in
+October 2026; 125 answered the relevant question. \prior{wing_open_weight_adoption}
+said their company uses open-weight models, including 70 per cent of
+technology companies and 64 per cent of firms with 100,000 or more employees.
+
+Futurum's September 2026 drill-down of 200 enterprises found
+\prior{futurum_open_weight_production} running open weights in production,
+up from 31 per cent two months earlier, with only 3 per cent having never
+evaluated one.
+\end{evidencebox}
+
+Neither figure is a population estimate. The Wing number describes a room of
+chief officers at a venture firm's event. The Futurum panel is
+predominantly North American and self-selected, and Futurum advises many of
+the vendors it covers. They are useful as direction, not as precision.
+
+\section{The same sources say something less comfortable}
+
+Three findings sit awkwardly beside the adoption story, and all three come
+from the same publishers.
+
+\begin{trapbox}{The denominator problem}
+Futurum's October 2026 pulse of 100 enterprises found open-weight models at
+\prior{futurum_open_weight_metered_share} of metered AI consumption, against
+36 per cent for Microsoft 365 Copilot and 29 per cent for Claude. The same
+firm reported \prior{futurum_open_weight_production} of enterprises running
+open weights in production two months earlier.
+
+These are not contradictory, but they are not reconcilable from the published
+material either. The first counts enterprises with any production use. The
+second counts consumption. An organisation can run open weights in production
+and still send almost all of its tokens elsewhere.
+\end{trapbox}
+
+Menlo Ventures' November 2026 estimate puts the same tension in money terms.
+Open-source models handled \prior{menlo_open_source_token_share} of enterprise
+AI tokens but took \prior{menlo_open_source_spend_share} of model spend.
+Token share rose from 11 per cent while spend share fell from 6 per cent,
+because average open-source token prices dropped 3.3 times in a year. Chinese
+models account for 89 per cent of open-source spend.
+
+The third finding is about the flagship family. In Futurum's broader survey of
+511 enterprises, more respondents had tried and dropped Llama, at 15 per cent,
+than planned to keep using it, at 9 per cent. Llama's share of production
+accounts fell from 55 to 35 per cent over the same period.
+
+\begin{keytakeaways}
+\item Adoption is genuine: \prior{wing_open_weight_adoption} of chief
+officers at large enterprises report open-weight use, and
+\prior{futurum_open_weight_production} of a 200-enterprise panel run them in
+production.
+\item Neither figure is a population estimate. Both are self-selected panels
+run by parties with interests.
+\item Open weights are \prior{menlo_open_source_token_share} of tokens and
+\prior{menlo_open_source_spend_share} of spend. Volume is not revenue.
+\item The most-adopted open-weight family is losing users: more enterprises
+dropped Llama than kept it.
+\item Production users expect open weights to carry 41 per cent of their
+tokens within a year. That is a forward expectation, not a measurement.
+\end{keytakeaways}
+
+\ledgernote{Wing VC, Futurum and Menlo Ventures are the primary publishers of
+these figures and each has a commercial interest in the adoption narrative.
+Classed VENDOR and ESTIMATE in the ledger. See \code{research/source\_ledger.md}.}

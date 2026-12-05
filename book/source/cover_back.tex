@@ -1,0 +1,111 @@
+% =====================================================================
+%  Back cover -- The Demonstration Trap
+%  The argument, the four properties, and what the book is not.
+%  Figures are read from the same data file the manuscript uses.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\setmainfont{Bitstream Charter}[Ligatures={TeX}]
+\setsansfont{DejaVu Sans}[Ligatures={TeX}]
+
+\input{generated/macros}
+
+\definecolor{ground}{HTML}{0E1319}
+\definecolor{accent}{HTML}{C4622A}
+\definecolor{cool}{HTML}{4E9BB8}
+\definecolor{txt}{HTML}{EDF0F3}
+\definecolor{dim}{HTML}{8E98A4}
+\definecolor{hair}{HTML}{2A3440}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ground] (current page.south west) rectangle (current page.north east);
+
+  \node[anchor=north west,inner sep=0,text=accent,text width=4.9in]
+    at ([xshift=0.55in,yshift=-0.62in]current page.north west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily\bfseries
+     \addfontfeatures{LetterSpace=14}THE ARGUMENT};
+
+  \node[anchor=north west,inner sep=0,text=txt,text width=4.9in]
+    at ([xshift=0.55in,yshift=-0.92in]current page.north west)
+    {\fontsize{9.4}{13.2}\selectfont\sffamily
+     A demonstration is not a deployment. The bar a pilot is judged against
+     and the bar a deployment must clear are different instruments, and the
+     second tests properties the first cannot see.};
+
+  \fill[hair] ([xshift=0.55in,yshift=-1.72in]current page.north west)
+             rectangle ([xshift=5.45in,yshift=-1.74in]current page.north west);
+
+  \node[anchor=north west,inner sep=0,text=cool,text width=4.9in]
+    at ([xshift=0.55in,yshift=-1.92in]current page.north west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily\bfseries
+     \addfontfeatures{LetterSpace=14}THE MEASUREMENT};
+
+  \node[anchor=north west,inner sep=0,text=txt,text width=4.9in]
+    at ([xshift=0.55in,yshift=-2.22in]current page.north west)
+    {\fontsize{9.4}{13.2}\selectfont\sffamily
+     \prior{checking_demo_bar_cleared} of 72 configurations cleared a
+     demonstration bar. \prior{checking_production_bar_cleared} cleared a
+     production bar. Accuracy was implicated in most failures, but
+     reproducibility was the sole cause of failure more often than accuracy
+     was.};
+
+  \fill[hair] ([xshift=0.55in,yshift=-3.20in]current page.north west)
+             rectangle ([xshift=5.45in,yshift=-3.22in]current page.north west);
+
+  \node[anchor=north west,inner sep=0,text=accent,text width=4.9in]
+    at ([xshift=0.55in,yshift=-3.40in]current page.north west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily\bfseries
+     \addfontfeatures{LetterSpace=14}WHAT MUST BE TRUE};
+
+  \node[anchor=north west,inner sep=0,text=txt,text width=4.9in]
+    at ([xshift=0.55in,yshift=-3.70in]current page.north west)
+    {\fontsize{9.0}{12.6}\selectfont\sffamily
+     Accuracy on your distribution, sustained. Reproducibility a reviewer can
+     trust. Attribution that can be checked. A confidence signal that carries
+     information, because without one review is
+     \prior{checking_review_burden_no_confidence} of output.};
+
+  \fill[hair] ([xshift=0.55in,yshift=-4.76in]current page.north west)
+             rectangle ([xshift=5.45in,yshift=-4.78in]current page.north west);
+
+  \node[anchor=north west,inner sep=0,text=dim,text width=4.9in]
+    at ([xshift=0.55in,yshift=-4.96in]current page.north west)
+    {\fontsize{8.4}{11.6}\selectfont\sffamily\itshape
+     Not a book about how to fine-tune a model. That shelf is full. This one
+     is about whether the work should be done at all, and what has to be true
+     for it to survive contact with production.};
+
+  \node[anchor=north west,inner sep=0,text=dim,text width=4.9in]
+    at ([xshift=0.55in,yshift=-5.86in]current page.north west)
+    {\fontsize{7.6}{10.2}\selectfont\sffamily
+     Every figure is read at build time from a dated data file. Where a
+     source could not be verified at its origin, the text says so.};
+
+  \fill[accent] ([xshift=0.55in,yshift=-6.70in]current page.north west)
+             rectangle ([xshift=1.11in,yshift=-6.68in]current page.north west);
+
+  \node[anchor=north west,inner sep=0,text=txt,text width=4.9in]
+    at ([xshift=0.55in,yshift=-6.88in]current page.north west)
+    {\fontsize{11.4}{14}\selectfont\sffamily\bfseries THE DEMONSTRATION TRAP};
+
+  \node[anchor=north west,inner sep=0,text=dim,text width=4.9in]
+    at ([xshift=0.55in,yshift=-7.16in]current page.north west)
+    {\fontsize{7.6}{10}\selectfont\sffamily
+     Gerald Enrique Nelson Mc Kenzie \textperiodcentered\ Tico Internet LLC};
+  \node[anchor=north west,inner sep=0,text=dim,text width=4.9in]
+    at ([xshift=0.55in,yshift=-7.36in]current page.north west)
+    {\fontsize{7.6}{10}\selectfont\sffamily
+     Apache License 2.0 \textperiodcentered\ 2026 First Edition};
+  \node[anchor=north west,inner sep=0,text=cool,text width=4.9in]
+    at ([xshift=0.55in,yshift=-7.56in]current page.north west)
+    {\fontsize{7.6}{10}\selectfont\sffamily DOI 10.5281/zenodo.24864701};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,123 @@
+\chapter{What must be true}
+\label{ch:mustbetrue}
+
+A demonstration is not a deployment. This chapter collects what the
+distinction requires in practice.
+
+\section{The four properties, restated}
+
+\begin{enumerate}
+\item \textbf{Accuracy on your distribution}, sustained, on the inputs your
+users actually send.
+\item \textbf{Reproducibility}, often enough that a reviewer can trust a
+sample rather than an anecdote.
+\item \textbf{Verifiable attribution}, where every claim points at evidence
+that exists.
+\item \textbf{An informative confidence signal}, so a human can triage.
+\end{enumerate}
+
+A system missing any one of these is not ready, however well it performed in
+a demonstration.
+
+\section{What the evidence says about each}
+
+\begin{evidencebox}{The four properties, with their numbers}
+\textbf{Survival.} \prior{checking_demo_bar_cleared} of 72 configurations
+cleared a demonstration bar; \prior{checking_production_bar_cleared} cleared
+a production bar. The survival rate was
+\prior{checking_demo_to_production_survival}.
+
+\textbf{Accuracy is not sufficient.} It was implicated in most failures, but
+three configurations failed with no accuracy problem at all, and
+reproducibility was the sole cause of failure more often than accuracy was.
+
+\textbf{Review burden.} Without a confidence signal, review is
+\prior{checking_review_burden_no_confidence} of output. With citation and
+confidence, it falls to \prior{checking_review_burden_cited_confidence}.
+
+\textbf{Self-verification does not substitute.} It cost
+\prior{checking_self_verification_latency} times the latency and was the only
+configuration that failed to hold the error tolerance.
+\end{evidencebox}
+
+\section{The order of the work}
+
+The order matters more than the components, because each step produces the
+input the next one needs.
+
+\begin{enumerate}
+\item \textbf{Run the gates.} Owner, failure tolerance, data sensitivity,
+volume. A blocked gate ends the build.
+\item \textbf{Check the licence.} Territory, revenue triggers, service
+restrictions, output-derivative clauses. This can end the build too, and it is
+cheaper to discover early.
+\item \textbf{Triage the corpus.} Machine-readable, unlockable, blocked.
+Only blocked justifies stopping.
+\item \textbf{Build the golden set.} Scoped, sized, sourced from real traces,
+grown from failures.
+\item \textbf{Measure retrieval.} Context relevance, answer faithfulness,
+answer relevance.
+\item \textbf{Choose an operating model.} Compute the review budget before
+choosing an autonomy target.
+\item \textbf{Only then consider adaptation.} Fine-tuning for behaviour,
+distillation for cost, verifiable rewards where a verifier exists.
+\end{enumerate}
+
+\begin{trapbox}{The order that fails}
+The common failure is starting at step seven. An organisation buys capacity,
+fine-tunes a model, and only then discovers that it has no way to tell whether
+the fine-tune helped, because it never built the golden set.
+
+At that point the evaluation infrastructure has to be built anyway, and the
+fine-tune has to be redone.
+\end{trapbox}
+
+\section{What this book has not settled}
+
+Three things remain open, and stating them is part of the argument.
+
+\textbf{The build-versus-buy question is unresolved.} Purchased tools have a
+better measured record from a preliminary report with a disclosed commercial
+interest. Internal software construction is rising because the tools got
+cheaper, from a survey that did not ask about AI model builds. For in-house
+open-weight builds specifically, the measured outcome is poor and the sample
+size is unpublished.
+
+\textbf{The outcome numbers are shares, not probabilities.} When a source
+says \prior{futurum_inhouse_roi_at_scale} of in-house builds report
+sustained return at scale, that is a share of respondents reporting an
+outcome. It is not a probability of success and must never be multiplied into
+an expected value.
+
+\textbf{The best mechanism measurement is a preprint.} The demonstration
+versus production study is single-author, not peer-reviewed, and does not
+control for retrieval quality, chunking, orchestration, guardrails or
+human-in-the-loop design. It is the most useful measurement available and it
+is not settled science.
+
+\section{The last word}
+
+Adapting an open-weight model to your own data is a legitimate and sometimes
+necessary thing to do. It is also, on the measured evidence, more often
+disappointing than the adoption statistics suggest.
+
+The difference between the two is almost never the model. It is whether
+anyone could check the system before it was asked to carry production work,
+and whether anyone will still be checking it afterwards.
+
+\begin{keytakeaways}
+\item Four properties decide readiness: accuracy on your distribution,
+reproducibility, verifiable attribution, and an informative confidence signal.
+\item \prior{checking_demo_to_production_survival} of configurations that
+clear a demonstration also clear a production bar.
+\item Accuracy alone does not predict production readiness; reproducibility
+was the sole cause of failure more often.
+\item Follow the order: gates, licence, triage, golden set, retrieval,
+operating model, then adaptation.
+\item The build-versus-buy question is unresolved, and the outcome figures
+are shares rather than probabilities.
+\end{keytakeaways}
+
+\ledgernote{All figures in this chapter are read from \code{data/priors.json}
+at build time. Sources, evidence classes and unresolved conflicts are in
+\code{research/source\_ledger.md}.}

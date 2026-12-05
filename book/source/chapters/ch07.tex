@@ -1,0 +1,97 @@
+\chapter{Data readiness is not what you think}
+\label{ch:readiness}
+
+The standard instruction is to clean your data before you start. The measured
+evidence points the other way, and the difference matters because the standard
+instruction can stall a project indefinitely.
+
+\section{Almost nobody has AI-ready data}
+
+Stanford's study of 51 successful enterprise deployments found that only
+\prior{stanford_data_ai_ready} of implementations had data fully ready for
+AI. The vast majority faced data challenges ranging from moderate to severe.
+
+Read that against the success selection: these are the deployments that
+\emph{worked}. If readiness were a precondition, that number would be near
+100 per cent.
+
+\section{The model is part of the solution}
+
+In the same study, where data challenges existed, language models were part of
+the solution rather than the consumer of clean data. Models unlocked
+previously inaccessible data in \prior{stanford_model_unlocked_data} of cases,
+processing voice transcripts, scanned documents, legacy code and scattered
+knowledge bases that earlier approaches, such as optical character
+recognition, rules engines and manual tagging, could not handle at the
+required accuracy and scale.
+
+\begin{trapbox}{The caveat that must travel with this number}
+The authors state that because their sample focuses on successful
+implementations, it likely underrepresents cases where data quality proved
+insurmountable. The figure is not a base rate for messy data. It is evidence
+that messiness is not automatically fatal, and it should never be quoted
+without that sentence attached.
+\end{trapbox}
+
+The practical consequence is a different first move. Instead of asking how to
+clean the corpus, ask which parts a model can unlock, which parts are already
+usable, and which parts are blocked by something no model can fix.
+
+\section{Three buckets, not a cleanliness score}
+
+\begin{enumerate}
+\item \textbf{Machine-readable.} Text, structured data, markup. Directly
+usable for retrieval.
+\item \textbf{Unlockable.} Audio and video needing transcription, images of
+text needing recognition, complex documents needing layout-aware parsing,
+legacy code needing analysis. A model can process these; the question is which
+pass to run and what it costs.
+\item \textbf{Blocked.} No permission, no owner, encrypted, or legally
+unavailable. No model helps here, and the only fix is organisational.
+\end{enumerate}
+
+The third bucket is the only one that justifies stopping. The second is where
+the work is, and it is routinely mistaken for the third.
+
+\begin{measurebox}{Classify before you estimate}
+Take an inventory of the corpus by file type and access status. Assign each
+artefact to one of the three buckets. Compute the three ratios.
+
+If the blocked ratio is above half, stop and fix permissions and ownership
+before spending anything on models.
+
+If the unlockable ratio dominates, the first task is the unlock passes, not a
+data-cleaning programme and not a model selection exercise.
+\end{measurebox}
+
+\section{Why the unlock pass is cheap}
+
+\label{sec:unlockcost}
+
+A transcription, recognition or parsing pass over a corpus is a bounded,
+measurable job. It has a cost that can be estimated from volume, a quality
+that can be sampled, and an output that is ordinary text. Compare that against
+the open-ended cost of a data-cleaning programme with no defined endpoint.
+
+This is also where the adaptation techniques in chapters 12 and 13 enter:
+synthetic question-answer generation from an unlabelled corpus, followed by
+retrieval-aware fine-tuning, is a published method for turning an unlockable
+corpus into training data without manual labelling.
+
+\begin{keytakeaways}
+\item Only \prior{stanford_data_ai_ready} of successful deployments had data
+fully ready for AI.
+\item Models unlocked previously inaccessible data in
+\prior{stanford_model_unlocked_data} of cases where data challenges existed.
+The sample is success-selected and underrepresents fatal data problems.
+\item Classify into machine-readable, unlockable and blocked. Only blocked
+justifies stopping.
+\item An unlock pass is bounded and measurable. A data-cleaning programme is
+neither.
+\item Do not quote the 88 per cent figure without its caveat.
+\end{keytakeaways}
+
+\ledgernote{Stanford Digital Economy Lab, The Enterprise AI Playbook, April
+2026 (PRIMARY, success-selected sample). The triage is implemented in
+\code{src/readiness} in the accompanying repository. See
+\code{research/failure\_mechanisms.md}.}

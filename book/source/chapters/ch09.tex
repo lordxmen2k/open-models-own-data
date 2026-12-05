@@ -1,0 +1,107 @@
+\chapter{Evaluation on your own data}
+\label{ch:eval}
+
+This is the chapter the rest of the book depends on. Every technique in
+chapters 12 to 14 requires a way to know whether it worked, and the technique
+that works best, verifiable-reward training, requires a verifier to exist
+before it can start.
+
+\section{The golden set}
+
+A golden set is a fixed collection of inputs with reviewed reference outputs,
+or explicit pass criteria, representing what the system must handle. It turns
+\emph{does the new prompt feel better} into a measured comparison, and it is
+the prerequisite for regression testing, model migration decisions, and honest
+before-and-after numbers.
+
+Four properties make one useful.
+
+\textbf{Scoped.} One component or behaviour, tightly enough that a failure
+points at a cause. A set that covers everything tells you nothing about
+anything.
+
+\textbf{Sized to its job.} Roughly ten items to explore a single issue. Ten
+complex unsolved examples to probe a capability boundary. One hundred to a
+thousand covering the production distribution for checks on larger changes.
+Tens to low hundreds for a per-pull-request gate, so it stays fast. Large and
+growing for guardrail penetration testing.
+
+\textbf{Sourced from reality.} Real traces first; imports and synthetic
+generation second.
+
+\textbf{Grown, not frozen.} Add cases as production failures surface. A set
+that stops growing stops representing production.
+
+\begin{trapbox}{The frozen set}
+The most common failure is building a golden set, declaring the evaluation
+done, and never adding to it again. Six months later the set describes a
+system that no longer exists and a distribution that no longer occurs.
+
+The fix is mechanical: every production incident that reaches a human becomes
+a case. If that does not happen, the set is decaying whatever else is true.
+\end{trapbox}
+
+\section{Compare against a pinned baseline}
+
+With a trusted set, comparing versions is mechanical: one experiment per
+version against the same pinned dataset version, scored with the same
+evaluators, with deltas read against a designated baseline.
+
+The pinning matters. A dataset that changes between runs makes two results
+incomparable, and the comparison will look like a finding.
+
+\section{Gate releases}
+
+The payoff is regression testing in continuous integration. Every pull request
+that touches a prompt, a model version or a retrieval configuration runs the
+golden set and fails on regression.
+
+Keep the per-pull-request subset small enough to stay fast, and reserve the
+full set for release branches or nightly runs.
+
+\begin{measurebox}{Three measurement methods, and what each is for}
+\textbf{Programmatic checks} for format, exact facts and banned terms. Fast,
+cheap, fully repeatable, and blind to tone and nuance.
+
+\textbf{LLM-as-a-judge} for relevance, helpfulness and groundedness. Scales to
+thousands of cases, carries bias, and needs calibration. Chapter 10.
+
+\textbf{Human review} for high-stakes answers and new use cases. The most
+trusted signal, slow and expensive.
+
+Most systems need all three, and the mistake is using only the second.
+\end{measurebox}
+
+\section{What the automated RAG evaluators are worth}
+
+Retrieval-augmented generation is evaluated along three dimensions: context
+relevance, answer faithfulness and answer relevance.
+
+ARES, an automated evaluation framework, needs only a few hundred human
+annotations and reports three scores. Measured against sampled human
+annotations across six knowledge-intensive datasets, its rank correlation with
+human judgement was consistently at or near the ceiling, while a widely used
+prompt-based framework scored materially lower, and a few-shot judge sat
+between them.
+
+The relevant detail for this chapter is not which framework wins. It is the
+characterisation of the prompt-based approach as resting on \emph{a handful of
+heuristic hand-written prompts}. That is what most teams build, and it is what
+most teams then trust.
+
+\begin{keytakeaways}
+\item A golden set is the prerequisite for everything downstream: regression
+testing, model migration, and honest before-and-after numbers.
+\item Scope it to one behaviour, size it to its job, source it from real
+traces, and grow it from production failures.
+\item Pin the dataset version. An unpinned set makes two results
+incomparable.
+\item Gate releases in continuous integration on a fast subset; run the full
+set nightly.
+\item Use programmatic checks, a calibrated judge and human review together.
+The common failure is using only the judge.
+\end{keytakeaways}
+
+\ledgernote{ARES, arXiv:2311.09476 (PRIMARY). Golden-set sizing guidance is
+VENDOR guidance from an evaluation platform and is consistent across sources.
+See \code{research/evaluation.md}.}

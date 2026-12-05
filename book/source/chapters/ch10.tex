@@ -1,0 +1,96 @@
+\chapter{Judges are instruments}
+\label{ch:judges}
+
+An LLM judge is not an oracle. It is a measuring instrument with documented
+biases, a known ceiling on agreement with humans, and a calibration procedure
+that most teams skip.
+
+\section{The measured biases}
+
+A 2026 survey in \emph{Artificial Intelligence Review} consolidates three
+biases with evidence behind them.
+
+\textbf{Self-preference bias.} A judge may systematically favour answers that
+resemble its own family's output style.
+
+\textbf{Length bias.} Evaluators have been shown to favour longer responses,
+independent of quality.
+
+\textbf{Position bias.} In pairwise comparisons, models favour the first or
+second position by default. One study found a frontier judge's win rate for the
+first answer was significantly higher unless calibration was applied.
+
+The calibration techniques with evidence behind them are balanced position
+calibration, presenting each comparison in both orders and combining the
+results, and anchoring scores to a reference set.
+
+\section{The ceiling is lower than people assume}
+
+The headline agreement number is the one to remember. A well-known evaluation
+method using a frontier model with chain-of-thought achieved a Spearman
+correlation of about 0.51 against average human scores on a summarisation
+benchmark, against roughly 0.3 to 0.4 for the previous best automatic metrics.
+
+That is a meaningful improvement, and it is still only moderate rank agreement
+with human consensus. The survey's judgement is explicit: 0.51 sits well below
+the 0.8 or above that psychometrics associates with strong inter-rater
+reliability.
+
+\begin{trapbox}{What 0.51 means in practice}
+A correlation of 0.51 means the judge ranks candidates roughly half as well as
+a human panel would. It is useful for detecting large differences and useless
+for adjudicating small ones.
+
+If your decision is between two prompts that differ by three per cent, a
+judge at 0.51 is not measuring the difference. It is producing a number that
+looks like a measurement.
+\end{trapbox}
+
+\section{What calibration buys}
+
+One peer-reviewed study measured the effect directly. An uncalibrated judge's
+weekly agreement with blinded human raters was moderate and volatile, with
+Kendall's tau between about 0.38 and 0.52. After weekly position-bias
+correction using a Bradley-Terry paired-comparison model, agreement rose to
+about 0.59 to 0.68, with markedly reduced volatility.
+
+Two things improved: the level of agreement and its stability over time. The
+second matters as much as the first, because an instrument that drifts between
+runs cannot gate a release.
+
+\begin{measurebox}{The calibration loop}
+\begin{enumerate}
+\item Have one domain expert grade thirty to fifty examples with binary pass
+or fail and a written note on every failure. Not a committee.
+\item Fit a bias model to the judge's preferences, treating ties as half each.
+\item Re-run the calibration weekly, not once.
+\item Measure per-class precision and recall, not overall agreement. A judge
+that is excellent on the common case and useless on the rare one will score
+well overall.
+\end{enumerate}
+\end{measurebox}
+
+\section{The rule that follows}
+
+An uncalibrated judge is a noisy instrument, and the fix is a recurring
+human-anchored calibration pass, not a better prompt.
+
+This is uncomfortable because the prompt is free and the calibration pass
+costs expert time every week. That asymmetry is exactly why teams skip it, and
+exactly why their evaluation numbers do not mean what they appear to mean.
+
+\begin{keytakeaways}
+\item Judges carry self-preference, length and position bias, all documented.
+\item Even a strong chain-of-thought judge reaches about 0.51 correlation with
+humans, below the 0.8 associated with strong inter-rater reliability.
+\item Calibration raised agreement from roughly 0.38-0.52 to 0.59-0.68 and
+reduced volatility.
+\item Calibrate weekly against a human-anchored set, and measure per class
+rather than overall.
+\item A judge is useful for large differences and not for small ones. Do not
+let it adjudicate a three per cent gap.
+\end{keytakeaways}
+
+\ledgernote{LLM-as-judge survey, Artificial Intelligence Review,
+10.1007/s10462-026-11652-0 (PRIMARY, peer-reviewed). Calibration study,
+PMC12863567 (PRIMARY, peer-reviewed). See \code{research/evaluation.md}.}

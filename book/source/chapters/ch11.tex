@@ -1,0 +1,89 @@
+\chapter{What benchmarks cannot tell you}
+\label{ch:benchmarks}
+
+A leaderboard answers a question about a model under specified conditions. It
+does not answer the question an enterprise is asking, and the gap has two
+distinct causes that need different treatments.
+
+\section{Contamination invalidates the number}
+
+Contamination is a threat to the published score itself. A model trained on
+broad web corpora has a non-trivial probability of having memorised specific
+test examples, because those corpora contain repositories, forum posts and
+educational sites quoting benchmark questions and answers.
+
+When a model answers a memorised question correctly, it is demonstrating
+retrieval, not capability, and the score is inflated.
+
+\begin{measurebox}{Detecting contamination}
+Compare performance on exact benchmark phrasing against semantically
+equivalent paraphrases. A large gap suggests memorisation.
+
+A related failure does not require contamination at all: selecting checkpoints
+that maximise leaderboard scores, or running hundreds of fine-tuning
+experiments until one happens to score well on the specific benchmark
+distribution. Neither improves general capability. Both improve the number.
+\end{measurebox}
+
+\section{Distribution mismatch is not a defect}
+
+The second cause is structural. A model optimised on academic multiple-choice
+distributions need not generalise to the noisy, domain-specific,
+conversational distributions of a real enterprise.
+
+The illustration that captures it: a model scoring 72.4 on a general
+knowledge benchmark that cannot reliably extract a vendor name from a purchase
+order. The benchmark is not wrong. It is answering a different question.
+
+\begin{trapbox}{The questions a leaderboard cannot answer}
+It cannot tell you how the model performs on your data distribution, on your
+document formats, at your latency target, under your concurrency, or with your
+failure modes. Every one of those is an evaluation question, and chapter 9 is
+where they get answered.
+\end{trapbox}
+
+\section{What production failure looks like that benchmarks miss}
+
+Work on production agentic systems documents seven failure modes observed at
+roughly a billion events per day: cascading decision errors, silent tool
+degradation, distribution collapse, cross-surface inconsistency, explanation
+decoupling, latency-driven correctness erosion, and proxy goal convergence.
+
+The measured claim is stark. Standard metrics, including the common text
+overlap measures, accuracy and area-under-curve, and the agentic benchmarks,
+fail to detect four of the seven failure modes entirely, and detect the other
+three only after a lag of multiple evaluation cycles.
+
+\begin{evidencebox}{Why this matters for the production bar}
+A benchmark run is episodic. Production is continuous. The failure modes that
+matter most in production are the ones that emerge over time, and an
+episodic benchmark cannot see them by construction.
+
+This is the same argument as chapter 1, reached from a different direction. The
+demonstration bar is episodic. The production bar is continuous.
+\end{evidencebox}
+
+\section{What to do instead}
+
+Use the leaderboard for what it is good at: narrowing a shortlist cheaply.
+Then stop, and evaluate on your own distribution with your own golden set.
+
+The sequence is: shortlist by benchmark, eliminate by licence and territory,
+measure on your data, and only then decide. A model that wins the shortlist
+and fails your evaluation is a normal outcome, not a surprise.
+
+\begin{keytakeaways}
+\item Contamination threatens the published score; distribution mismatch
+means the score answers a different question.
+\item Detect contamination by comparing exact phrasing against paraphrases.
+\item Standard metrics miss four of seven documented production agentic
+failure modes entirely, and detect three only after a lag.
+\item Benchmark runs are episodic; production is continuous. That is the
+same gap as the demonstration and production bars.
+\item Shortlist by benchmark, eliminate by licence, measure on your data,
+then decide.
+\end{keytakeaways}
+
+\ledgernote{Evaluating Agentic AI in the Wild, arXiv:2605.01604 (UNVERIFIED,
+preprint). Contamination and distribution-mismatch discussion draws on
+secondary technical sources. See \code{research/evaluation.md}.}

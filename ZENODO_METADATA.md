@@ -12,7 +12,7 @@ One record, one repository. The record covers the book, and the book cites the e
 
 ## Title
 
-Adapting Open-Weight Models to Your Own Data: When It Works and When It Does Not
+The Demonstration Trap: What Must Be True Before an Open-Weight Model Runs on Your Own Data
 
 ## Description
 

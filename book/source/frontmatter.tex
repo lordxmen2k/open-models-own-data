@@ -1,0 +1,143 @@
+% =====================================================================
+%  Front matter
+% =====================================================================
+
+% ---- Half title ---------------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+\begin{center}
+  {\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}\bookTitle\par}
+  \vspace{12pt}
+  {\sffamily\fontsize{10.4}{13}\selectfont\color{muted}\bookSubtitle\par}
+\end{center}
+\vfill
+\null
+\newpage
+
+% ---- Title page ---------------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+\begin{center}
+  {\sffamily\fontsize{8.4}{10}\selectfont\color{accent}\MakeUppercase{Tico Internet LLC}\par}
+  \vspace{22pt}
+  {\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}\bookTitle\par}
+  \vspace{14pt}
+  {\sffamily\fontsize{11.2}{14.4}\selectfont\color{muted}\bookSubtitle\par}
+  \vspace{28pt}
+  {\textcolor{accent}{\rule{1.9in}{1.2pt}}\par}
+  \vspace{22pt}
+  {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{ink}\bookAuthor\par}
+\end{center}
+\vfill
+\begin{center}
+  {\sffamily\fontsize{8.4}{11.4}\selectfont\color{muted}\bookEdition\par}
+  {\sffamily\fontsize{8.4}{11.4}\selectfont\color{muted}\bookLicense\par}
+  {\sffamily\fontsize{8.4}{11.4}\selectfont\color{cool}DOI \bookDOI\par}
+\end{center}
+\null
+\newpage
+
+% ---- Copyright and scope ------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+{\footnotesize\color{muted}
+\noindent\textcopyright\ \bookCopyright\ \bookAuthor. \bookImprint.
+
+\noindent Released under the \bookLicense. You may use, study, modify and
+redistribute this work, including commercially, provided you retain the
+licence notice and state the changes you make.
+
+\noindent The accompanying evidence layer, including the decision instrument,
+the corpus triage and the operating-model calculator, is part of this work
+and is released under the same licence.
+
+\noindent Every figure in this book that describes a survey, a price or a
+benchmark is read at build time from a dated data file in the accompanying
+repository. Where a source could not be verified at its origin, the text
+says so. Where a figure was not measured by the authors, the text says that
+too.
+
+\noindent Typeset in Bitstream Charter and DejaVu Sans. Figures current as at
+\bookFactsDate.
+\par}
+\vfill
+\newpage
+
+% ---- Contents -----------------------------------------------------------
+\phantomsection
+\addcontentsline{toc}{chapter}{Contents}
+\begin{center}
+  {\sffamily\bfseries\fontsize{14}{17}\selectfont\color{ink}Contents\par}
+\end{center}
+\vspace{8pt}
+{\small\renewcommand{\cftchapfont}{\sffamily\bfseries}\renewcommand{\cftchappagefont}{\sffamily}\setlength{\cftbeforechapskip}{5pt}\tableofcontents}
+\newpage
+
+% ---- Preface ------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+A demonstration is not a deployment. That sentence is the whole book, and
+almost everything in it is a consequence of taking the distinction seriously.
+
+Between 2024 and 2026 a large number of organisations built an AI system on
+an open-weight model, showed it working to a steering committee, received
+approval, and then failed to put it into production. The published failure
+rates are survey findings and they are contested. What is not contested is
+the shape of the problem: the bar a pilot is judged against and the bar a
+deployment must clear are different instruments, and the second tests
+properties the first cannot see.
+
+\begin{evidencebox}{The measurement this book is built on}
+A study of six document-heavy workflows in regulated financial services ran
+each across four model families and three tool configurations, three times
+each, producing 5,093 scored output elements across 72 configurations. Each
+configuration was judged twice: once against a demonstration bar, being a
+single correct run on a single case, and once against a production bar
+requiring sustained accuracy, reproducibility across repeats, verifiable
+attribution, and a confidence signal that carries information.
+
+\prior{checking_demo_bar_cleared} of the 72 configurations cleared the
+demonstration bar. \prior{checking_production_bar_cleared} cleared the
+production bar.
+\end{evidencebox}
+
+That is a survival rate of \prior{checking_demo_to_production_survival}. The
+remaining \prior{checking_demo_to_production_failure} passed a demonstration
+and could not be placed in production. This book is about the properties that
+separate the two groups, why they are invisible during a pilot, and how to
+test for them before you commit.
+
+It is not a book about how to fine-tune a model. That shelf is full: roughly
+twenty-five books published during 2026 cover the mechanics of adapting
+open-weight models, alongside free certified courses and more than a hundred
+and sixty open-source tools for evaluation and observability. This book
+cites that material rather than restating it. Its subject is the prior
+question: whether the work should be done at all, and what has to be true
+for it to survive contact with production.
+
+\begin{trapbox}{What this book will not tell you}
+It will not tell you which model to pick. Leaderboards cannot answer that
+question, and chapter 11 explains why.
+
+It will not give you a total cost of ownership for your workload. That
+arithmetic is solved and maintained elsewhere; chapter 5 hands you a
+configuration for an existing calculator rather than inventing a second one.
+
+It will not tell you to clean your data first. The evidence points the other
+way, and chapter 7 shows what to do instead.
+\end{trapbox}
+
+Three things follow from the argument, and they are the book's three
+commitments. First, the outcome evidence is treated as the subject rather
+than as a caveat: the numbers on what happens to in-house builds are in
+chapter 2, not in a footnote. Second, every quantitative claim traces to a
+dated source in the accompanying repository, and the manuscript takes its
+figures from that data at build time, so a number in a paragraph cannot
+drift from the source it came from. Third, where a figure was not measured,
+or a source could not be verified at its origin, the text says so.
+
+\ledgernote{All sources are listed with evidence classes in the accompanying repository, in \code{research/source\_ledger.md}.}

@@ -1,0 +1,103 @@
+\chapter{Escalation, approval and review burden}
+\label{ch:operating}
+
+The operating model is usually treated as a governance preference. It is an
+arithmetic consequence.
+
+\section{Two models, one measurement}
+
+Stanford's study of 51 successful deployments found that escalation-based
+models, where the system handles 80 per cent or more autonomously and humans
+review exceptions, delivered \prior{stanford_escalation_gain} median
+productivity gains. Approval-based models, where a human approves every
+output, delivered \prior{stanford_approval_gain}.
+
+The gap is large, and it is not a statement about model quality. It is a
+statement about how much human attention the system consumes.
+
+\begin{trapbox}{What the finding does not say}
+It does not say remove the humans. An escalation model still reviews
+exceptions, and the exception volume is set by the autonomy target.
+
+An escalation model whose exceptions exceed review capacity is an unreviewed
+model wearing an escalation label. The arithmetic below is what prevents that.
+\end{trapbox}
+
+\section{Compute the review budget}
+
+\label{sec:reviewbudget}
+
+\begin{measurebox}{The three-line calculation}
+\begin{enumerate}
+\item Exceptions per day $=$ daily volume $\times$ $(1 -$ autonomy target$)$.
+\item Reviewer-hours required $=$ exceptions per day $\times$ seconds per
+item $\div$ 3{,}600.
+\item Compare against reviewers $\times$ hours per reviewer per day.
+\end{enumerate}
+
+If the required hours exceed the available hours, the autonomy target is not
+achievable at that volume, whatever the model's accuracy.
+\end{measurebox}
+
+A worked case. Ten thousand items a day at 90 per cent autonomy produces a
+thousand exceptions. At twenty seconds each, that is about 5.6 reviewer-hours
+a day. Four reviewers at four hours each cover it with headroom. Drop the
+autonomy target to 80 per cent and the exception load doubles; raise the review
+time to sixty seconds and it triples again.
+
+\section{The autonomy target is the real design decision}
+
+Autonomy is usually discussed as a risk appetite. It is better understood as a
+capacity constraint that can be computed before anything is built.
+
+Three levers move it: raise autonomy, reduce volume, or add review capacity.
+The first is a modelling problem, the second is a scoping problem, and the
+third is a staffing problem. They have different lead times, and the staffing
+one is the slowest.
+
+\section{Why confidence is the enabling property}
+
+This connects directly to chapter 1. A tool that states no confidence forces
+review of \prior{checking_review_burden_no_confidence} of its output, because
+a reviewer has no basis for triage. A tool that cites sources and states a
+confidence brings that to \prior{checking_review_burden_cited_confidence}.
+
+That halving is what makes a high autonomy target affordable. Without it, the
+escalation model's exception load is the entire output.
+
+\begin{evidencebox}{The self-verification trap, restated}
+A self-verification pass cost \prior{checking_self_verification_latency} times
+the latency, and was the only configuration that failed to hold the error
+tolerance. It produced a number without producing triage, which is the thing
+the operating model actually needs.
+\end{evidencebox}
+
+\section{Design the escalation path, not just the threshold}
+
+Two details decide whether escalation works in practice.
+
+\textbf{What counts as an exception.} If the definition is vague, the
+exception rate drifts upward as users learn that flagging gets attention.
+
+\textbf{What the reviewer sees.} A reviewer who must reconstruct the
+evidence to check a claim takes far longer than one who is shown the cited
+source. Review time per item is a design output, not a constant.
+
+\begin{keytakeaways}
+\item Escalation models delivered \prior{stanford_escalation_gain} median
+productivity gains against \prior{stanford_approval_gain} for approval models.
+\item Compute the review budget before choosing an autonomy target:
+exceptions per day, times seconds per item, divided by 3,600.
+\item If required reviewer-hours exceed available hours, the target is not
+achievable at that volume.
+\item Confidence and citation are what make escalation affordable, cutting
+review from \prior{checking_review_burden_no_confidence} to
+\prior{checking_review_burden_cited_confidence}.
+\item Review time per item is a design output. Show the reviewer the cited
+evidence.
+\end{keytakeaways}
+
+\ledgernote{Stanford Digital Economy Lab, April 2026 (PRIMARY,
+success-selected sample; medians not means). The review-burden figures are from
+arXiv:2607.28666 (UNVERIFIED preprint). The calculator is
+\code{src/operating\_model} in the accompanying repository.}

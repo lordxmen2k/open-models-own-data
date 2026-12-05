@@ -1,0 +1,103 @@
+\chapter{Distillation and verifiable rewards}
+\label{ch:distill}
+
+Two techniques sit above fine-tuning on the ladder, and both change what is
+possible rather than making the same thing cheaper.
+
+\section{Distillation moves capability, fine-tuning adapts it}
+
+Benchmarking of distilled language models against vanilla and proprietary
+counterparts produced a striking efficiency result: creating a distilled 8B
+model is over two thousand times more compute-efficient than training its
+vanilla counterpart, while achieving reasoning capabilities on par with, or
+exceeding, standard models ten times its size. A distilled 8B can match or
+exceed a vanilla 70B at orders-of-magnitude lower cost.
+
+The distinction from fine-tuning is the point. Fine-tuning adapts an existing
+model to a narrow domain, but it cannot impart the broad, generalisable
+reasoning capabilities that distillation transfers from a larger teacher. Its
+performance is capped by the base model.
+
+\begin{evidencebox}{The two are not alternatives}
+Fine-tuning is optimal for narrow task adaptation. Distillation is the better
+path for creating a smaller model that retains a high degree of general
+intelligence.
+
+If the goal is general capability at low inference cost, distill. If the goal
+is narrow task adaptation, fine-tune. Choosing between them on cost alone
+misses that they solve different problems.
+\end{evidencebox}
+
+\section{Verifiable-reward training is the strongest lever, with the highest bar}
+
+Reinforcement learning with verifiable rewards optimises a model against a
+checkable outcome. Reported enterprise results, from a vendor, are large enough
+to be worth checking.
+
+\begin{center}
+\small
+\begin{tabular}{p{1.9in}p{1.3in}p{1.5in}}
+\toprule
+\tabhead{Task} & \tabhead{RL-tuned open model} & \tabhead{Best out-of-box baseline} \\
+\midrule
+\tabcell{Text-to-SQL execution accuracy} & \tabcell{46.9\%} & \tabcell{21.9\%} \\
+\tabcell{Legal reasoning accuracy} & \tabcell{83.6\%} & \tabcell{79.6\%} \\
+\tabcell{Hallucination on unanswerable questions} & \tabcell{21\%} & \tabcell{49\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Across model variants the training yielded 17 to 29 percentage points
+of absolute accuracy gain over strong baselines, and outperformed supervised
+fine-tuning by roughly ten points absolute.
+
+The requirements are the cost. The method needs environment design, reward
+formulation, high-quality training data, and task-specific rubrics and
+evaluators. In the reported work, one task used SQL execution-result matching
+as the reward; the other used judge-based equivalence on document-grounded
+reasoning.
+
+\begin{trapbox}{The prerequisite is the point}
+Verifiable-reward training requires a verifier, and the verifier is the golden
+set from chapter 9.
+
+This is not a coincidence. The techniques that produce the largest gains are
+the ones that make correctness checkable, and they are unavailable exactly
+where correctness cannot be checked. An organisation without an evaluation
+harness cannot use the strongest available lever.
+\end{trapbox}
+
+\section{What each technique costs you in discipline}
+
+\begin{center}
+\small
+\begin{tabular}{p{1.3in}p{1.7in}p{1.75in}}
+\toprule
+\tabhead{Technique} & \tabhead{What it changes} & \tabhead{What it demands} \\
+\midrule
+\tabcell{Retrieval} & \tabcell{What the model can see} & \tabcell{Corpus quality, chunking, access control} \\
+\tabcell{Fine-tuning} & \tabcell{How the model behaves} & \tabcell{Labelled examples, format evaluation} \\
+\tabcell{Distillation} & \tabcell{Where capability lives} & \tabcell{A stronger teacher, compute budget} \\
+\tabcell{Verifiable rewards} & \tabcell{What the model optimises for} & \tabcell{A verifier that already exists} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keytakeaways}
+\item A distilled 8B can match a vanilla 70B at orders-of-magnitude lower
+cost, and is over two thousand times more compute-efficient than training the
+vanilla counterpart.
+\item Fine-tuning cannot impart generalisable reasoning; distillation can.
+They solve different problems.
+\item Verifiable-reward training produced 17 to 29 points of absolute gain in
+reported enterprise work, from a vendor.
+\item It requires a verifier, which is the golden set. No evaluation harness
+means no access to the strongest lever.
+\item Each step up the ladder demands more measurement discipline than the
+one before.
+\end{keytakeaways}
+
+\ledgernote{Benchmarking Distilled Language Models, arXiv:2602.20164
+(PRIMARY). Verifiable-reward results are VENDOR-reported by Scale Labs and
+have not been independently reproduced. See
+\code{research/technique\_selection.md}.}

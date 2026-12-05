@@ -1,0 +1,91 @@
+\chapter{Retrieval supplies facts, fine-tuning shapes behaviour}
+\label{ch:retrieval}
+
+The field's consensus is a ladder: prompt, then retrieve, then fine-tune.
+The evidence supports the ladder and clarifies why each rung exists.
+
+\section{What the comparison shows}
+
+A systematic study compared parametric and non-parametric knowledge injection
+across three 7B-parameter open-source models, evaluating unsupervised
+fine-tuning, which is continual pretraining, supervised fine-tuning, and
+retrieval-augmented generation.
+
+Three results.
+
+\textbf{Continual pretraining gives only limited gains} over the base model.
+On its own it is insufficient for improving multi-hop reasoning accuracy.
+
+\textbf{Retrieval more than doubles accuracy} across all models, and is
+strongest where the required knowledge lies beyond the model's pre-training
+cutoff.
+
+\textbf{Supervised fine-tuning achieves the highest overall accuracy} when
+task-specific labelled data is available.
+
+\section{Fine-tuning is a poor way to add facts}
+
+The complementary finding is sharper. Research on whether fine-tuning on new
+knowledge encourages hallucination found that large language models struggle
+to acquire new factual knowledge through fine-tuning, and that once new facts
+were learned they linearly increased the model's tendency to hallucinate.
+
+The authors' conclusion: models mostly acquire factual knowledge through
+pre-training, whereas fine-tuning teaches them to use it more efficiently.
+
+\begin{trapbox}{The most common expensive mistake}
+An organisation with a corpus of policy documents fine-tunes a model on those
+documents expecting it to know the policies. It will not, reliably, and the
+attempt makes it worse: the model becomes more confident in a domain where it
+is now more likely to invent.
+
+The corpus belongs in retrieval. The behaviour belongs in fine-tuning.
+\end{trapbox}
+
+\section{The rule}
+
+\textbf{Use retrieval for facts. Use fine-tuning for behaviour.}
+
+A model that needs to know your prices needs a corpus. A model that needs to
+emit your schema, hold your tone, or call your tools reliably needs examples.
+
+They are not alternatives for the same problem, and choosing between them on
+cost grounds alone is a category error.
+
+\begin{measurebox}{Diagnosing which problem you have}
+Ask: is the failure that the model does not know, or that it does not behave?
+
+If the answer is missing or wrong facts that exist in your corpus, the fix is
+retrieval. Measure context relevance and answer faithfulness.
+
+If the facts are right and the format, tone, length or tool calls are wrong,
+the fix is fine-tuning. Measure format compliance and tool-use correctness.
+
+If both are wrong, fix retrieval first. A fine-tune on top of bad retrieval
+learns to be confidently wrong in your format.
+\end{measurebox}
+
+\section{Why this ordering matters for the production bar}
+
+Retrieval is also the mechanism behind two of the four production properties
+from chapter 1. Attribution exists because retrieval supplies the evidence a
+claim points at. An informative confidence signal is easier to construct when
+the system can report what it retrieved and how well it matched.
+
+A system with no retrieval has to invent attribution, and there is nothing to
+attribute to.
+
+\begin{keytakeaways}
+\item Continual pretraining alone gives limited gains on multi-hop reasoning.
+\item Retrieval more than doubles accuracy and is strongest beyond the
+pre-training cutoff.
+\item Supervised fine-tuning wins when task-specific labelled data exists.
+\item Fine-tuning is a poor fact-injection mechanism and can increase
+hallucination when used as one.
+\item Retrieval supplies facts; fine-tuning shapes behaviour. Fix retrieval
+first.
+\end{keytakeaways}
+
+\ledgernote{Fine-Tuning vs. RAG for Multi-Hop Question Answering, arXiv:2601.07054
+(PRIMARY). Gekhman et al. 2024 on fine-tuning and hallucination (SECONDARY,
+reached through a summary). See \code{research/technique\_selection.md}.}

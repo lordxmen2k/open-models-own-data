@@ -1,0 +1,49 @@
+% =====================================================================
+%  Back matter
+% =====================================================================
+
+\chapter*{What must be true}
+\addcontentsline{toc}{chapter}{What must be true}
+
+The argument of this book reduces to four properties, and a deployment that
+lacks any of them is not ready, however well it performed in a demonstration.
+
+\begin{enumerate}
+\item \textbf{It is accurate on your distribution.} Not on a benchmark, not
+on a friendly example, and not once. Sustained, on the inputs your users
+actually send.
+\item \textbf{It is reproducible.} The same input produces the same answer
+often enough that a reviewer can trust a sample. In the study this book is
+built on, reproducibility was the sole cause of failure more often than
+accuracy was.
+\item \textbf{It attributes.} Every claim points at the evidence it came
+from, and that evidence exists. A system whose citations cannot be checked
+is a system whose output cannot be reviewed.
+\item \textbf{It knows when it is wrong.} A confidence signal that carries
+information is what lets a human triage. Without one, review is total: every
+output must be read.
+\end{enumerate}
+
+The fourth property is the one that decides whether the operating model is
+affordable. A tool that states no confidence forces review of
+\prior{checking_review_burden_no_confidence} of its output. A tool that
+cites its sources and states a confidence brings that to
+\prior{checking_review_burden_cited_confidence}, while holding the residual
+error tolerance in most configurations.
+
+\begin{trapbox}{The self-verification temptation}
+The obvious way to buy confidence is to have the model check itself. In the
+same study, a self-verification pass cost \prior{checking_self_verification_latency}
+times the latency of the plain configuration, and it was the only
+configuration that failed to hold the error tolerance. Asking a system to
+grade its own work is not the same as giving a reviewer a basis for triage.
+\end{trapbox}
+
+Everything else in this book is in service of those four properties: the
+decision chapter tells you whether to pursue them at all, the data chapters
+tell you what you are measuring, the measurement chapters tell you how to
+know whether you have them, the technique chapters tell you what each
+adaptation method actually buys, and the operating-model chapter tells you
+what it costs to keep them.
+
+\ledgernote{Sources and evidence classes: \code{research/source\_ledger.md} in the accompanying repository.}

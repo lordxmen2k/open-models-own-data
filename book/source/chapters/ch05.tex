@@ -1,0 +1,114 @@
+\chapter{What it costs}
+\label{ch:cost}
+
+This chapter does not compute a total cost of ownership for your workload.
+That arithmetic is solved, maintained, and better done elsewhere. It sets out
+the structure of the problem, the three numbers that decide it, and the one
+place where the arithmetic favours owning hardware over renting it.
+
+\section{The break-even condition}
+
+Self-hosting pays when the GPU is busy enough. The condition is a ratio: the
+GPU's hourly rent divided by what the same hour of tokens would have cost
+through an API. Below that load the API is cheaper. Above it, self-hosting is.
+A break-even of 30 per cent means the GPU must be busy 30 per cent of the
+hours you pay for before it costs less than the API. Anything above 100 per
+cent means the API wins even if the GPU never rests.
+
+\begin{evidencebox}{Published break-even loads, October 2026 prices}
+A 27B model on one rented consumer GPU broke even at roughly 8 to 12 per cent
+load. The same model on an owned card, priced at power only, broke even at
+roughly 1 per cent. A large mixture-of-experts model on four rented
+datacentre GPUs never broke even against the cheapest zero-data-retention
+endpoint, because the rent exceeded the API cost even at full utilisation.
+\end{evidencebox}
+
+\section{The price spread is the largest variable}
+
+Before any engineering decision, the single biggest cost factor is which
+provider you pick. For the same GPU model, on-demand rates across providers
+differ by more than four times for several models in the current tier.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\tabhead{GPU} & \tabhead{Low} & \tabhead{Median} & \tabhead{High} \\
+\midrule
+\tabcell{L40S 48GB} & \$\gpuprice{l40s}{low} & \$\gpuprice{l40s}{median} & \$\gpuprice{l40s}{high} \\
+\tabcell{A100 80GB} & \$\gpuprice{a100_80}{low} & \$\gpuprice{a100_80}{median} & \$\gpuprice{a100_80}{high} \\
+\tabcell{H100 SXM 80GB} & \$\gpuprice{h100_sxm}{low} & \$\gpuprice{h100_sxm}{median} & \$\gpuprice{h100_sxm}{high} \\
+\tabcell{H200 SXM 141GB} & \$\gpuprice{h200_sxm}{low} & \$\gpuprice{h200_sxm}{median} & \$\gpuprice{h200_sxm}{high} \\
+\tabcell{B200} & \$\gpuprice{b200}{low} & \$\gpuprice{b200}{median} & \$\gpuprice{b200}{high} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Rates are US dollars per GPU-hour, on-demand, as at 3 December 2026.
+The L40S spread is 4.77 times and the H100 spread is 4.57 times. A project that
+picks a provider without comparing is choosing a cost structure at random.
+
+Reserved terms reduce the rate at the price of a multi-year commitment. The
+lowest published 36-month rates for current-generation GPUs sit roughly 30 per
+cent below the cheapest on-demand rate. That is a real saving and a real
+constraint: the commitment is to a GPU count, not to a workload.
+
+\begin{trapbox}{The commitment is to hardware, not to a use case}
+A three-year reservation is a bet that the workload will still need that many
+GPUs. Model efficiency improves, token prices fall, and the workload may move.
+Menlo Ventures measured open-source token prices falling 3.3 times in a single
+year. Reserving capacity against a falling price curve is a different risk
+from reserving it against a rising one.
+\end{trapbox}
+
+\section{Where the arithmetic favours owning}
+
+The asymmetry in the break-even table is the most under-reported result in
+this area, and it cuts against the enterprise framing.
+
+An owned consumer GPU, priced at power only, breaks even at roughly 1 per cent
+load. That is not a marginal advantage; it means the GPU is cheaper than the
+API almost regardless of utilisation. A rented datacentre GPU serving a large
+mixture-of-experts model never breaks even against the cheapest
+zero-data-retention endpoint, because the rent exceeds the API cost even at
+full utilisation.
+
+\begin{evidencebox}{The uncomfortable implication}
+The economic case for self-hosting is stronger on owned consumer hardware
+than on rented datacentre GPUs. Anyone using this book to justify a datacentre
+rental should confront that number rather than quote the adoption statistics.
+
+The counter-argument is real: an owned card has a capacity ceiling, no
+redundancy, and no burst. The point is not that owning wins, but that the
+comparison is usually made in the wrong direction.
+\end{evidencebox}
+
+\section{What to compute, and what to hand off}
+
+For a specific workload the inputs are: requests per day, input and output
+token mix, latency target, peak concurrency, data sensitivity, and the
+operational fraction of a full-time engineer that maintenance will consume.
+From those, an existing calculator will produce monthly and cumulative cost,
+cost per thousand requests, a break-even volume, a sensitivity table, and a
+\emph{what would have to be true} summary.
+
+That last output is the one to read first. A calculation that says
+self-hosting wins only if GPU prices fall 36 per cent, or only if operational
+overhead drops below a quarter of an engineer, is telling you the answer is no.
+
+\begin{keytakeaways}
+\item Break-even load is GPU rent divided by the API cost of the tokens that
+GPU could serve in the same hour.
+\item The provider spread exceeds four times for several GPU models. Compare
+before you commit.
+\item Reserved terms cut the rate roughly 30 per cent at 36 months, but the
+commitment is to a GPU count while token prices are falling.
+\item An owned consumer GPU breaks even at roughly 1 per cent load; rented
+datacentre GPUs for large mixture-of-experts models may never break even.
+\item Read the \emph{what would have to be true} output before the verdict.
+\end{keytakeaways}
+
+\ledgernote{Prices are read at build time from \code{data/hardware.json} and
+expire on a 30-day time-to-live. Break-even figures are from a vendor
+analysis at 8 October 2026 prices and are classed VENDOR. See
+\code{research/source\_ledger.md}.}

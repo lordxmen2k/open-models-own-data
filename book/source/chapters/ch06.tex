@@ -1,0 +1,138 @@
+\chapter{The licence is a deployment input}
+\label{ch:licence}
+
+Most writing on open-weight models treats the licence as a footnote. In
+practice it decides whether a deployment is permitted, in which
+jurisdictions, and under what conditions. This chapter treats it as an input
+to the decision.
+
+\section{Open weight is not open source}
+
+The Open Source Initiative's Open Source AI Definition requires three things:
+code under OSI-approved licences, parameters under OSI-approved terms, and
+data information sufficient to exercise the freedoms, either the full dataset
+with rights to use, study, share and modify, or enough information to obtain
+it.
+
+OSI's 2026 analysis found that \textbf{zero of the 60 most prominent
+open-weight models would meet that definition}, even where the code component
+uses an OSI-approved licence. The recurring pattern is that an approved
+licence covers the code while the weights are governed by acceptable-use
+policies or custom terms.
+
+\begin{trapbox}{The word matters}
+Every adoption survey in this field says \emph{open-weight} for this reason.
+A book, a proposal or a procurement document that says \emph{open source}
+throughout is making a claim that its own sources do not support, and it will
+be read by a legal team that knows the difference.
+\end{trapbox}
+
+\section{Enforceability is unresolved, and it does not help you}
+
+The most authoritative legal treatment found is a September 2026 analysis in
+Reuters Practical Law. Its findings are uncomfortable for anyone hoping the
+restrictions do not bind.
+
+\begin{evidencebox}{What the legal analysis says}
+AI models are unlikely to be copyrightable. Unlike the software components of
+an AI system, models probably do not satisfy copyright eligibility
+requirements such as creative expression and human authorship.
+
+If a model is neither copyrightable nor patentable, its licence may be treated
+as a contract, with legal and practical enforceability issues. Attribution
+requirements may be unenforceable if the model is determined not to be
+copyrightable. Ethical restrictions face a further hurdle: plaintiffs must
+overcome a presumption that contract terms are covenants rather than
+conditions.
+
+The article concludes that none of the licences it describes meets the Open
+Source AI Definition.
+\end{evidencebox}
+
+The natural reaction is relief: if the restrictions may not be enforceable,
+they can be ignored. That reaction is wrong for an enterprise, and the reason
+is asymmetric risk.
+
+Research on acceptable-use policies reaches the point directly. Open
+developers distribute weights for download and local execution, so they have
+few ways of monitoring downstream use, and use restrictions may not propagate
+to software that receives model outputs. But the same research concludes that
+private sector licensees will likely comply with those policies anyway,
+because the legal risk associated with non-compliance is asymmetric. An
+unenforceable restriction is still a restriction a legal team will honour.
+
+\section{The terms that decide a deployment}
+
+The licence map below is compiled from a secondary comparison and has
+\textbf{not} been verified against the licence texts. Treat it as a set of
+questions to ask, not as a set of answers.
+
+\begin{center}
+\small
+\begin{tabular}{p{1.55in}p{1.35in}p{2.05in}}
+\toprule
+\tabhead{Family} & \tabhead{Licence} & \tabhead{Trigger to check} \\
+\midrule
+\tabcell{Qwen3.8-Flash-Next} & \tabcell{Qwen Community 1.0} & \tabcell{No MaaS or AI coding/office assistants; display at 100M MAU or US\$20M monthly revenue} \\
+\tabcell{Meta Muse Spark Open} & \tabcell{Muse Model License} & \tabcell{MaaS above US\$20M in 12 months needs a separate agreement; models trained on outputs are Derivatives} \\
+\tabcell{Meta Llama 4} & \tabcell{Llama 4 Community} & \tabcell{700M MAU gate; \textbf{multimodal models carry no rights for EU-based licensees}} \\
+\tabcell{Mistral Large 4} & \tabcell{Mistral Ecosystem} & \tabcell{Any MaaS business needs a separate commercial licence} \\
+\tabcell{Mistral Medium 3.5} & \tabcell{Modified MIT} & \tabcell{No rights if revenue exceeded US\$20M in the previous month} \\
+\tabcell{Baidu ERNIE-5.5-Flash} & \tabcell{ERNIE 5.5 Flash Base} & \tabcell{\textbf{Territory only; excludes EU, UK and South Korea}; outputs may not improve any other model} \\
+\tabcell{Liquid AI LFM3} & \tabcell{LFM Open License} & \tabcell{Commercial use only under US\$10M annual revenue including affiliates} \\
+\tabcell{NVIDIA Nemotron (older)} & \tabcell{NVIDIA Open Model} & \tabcell{Rights end if a safety guardrail is disabled} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Models under MIT, Apache-2.0 or OpenMDW-1.1 carry no conditions
+beyond keeping the notice, and several prominent families have moved in that
+direction.
+
+Two rows should stop an enterprise reader. The Llama 4 multimodal exclusion
+for EU-based licensees and the Baidu territory exclusion covering the EU, UK
+and South Korea are the kind of term that makes a model unusable in a
+jurisdiction where it is technically excellent.
+
+\begin{measurebox}{Check these five before you shortlist a model}
+\begin{enumerate}
+\item Is there a territory exclusion that covers any jurisdiction you
+operate in?
+\item Is there a revenue or monthly-active-user trigger, and where does your
+organisation sit against it?
+\item Does offering the model as a service require a separate agreement?
+\item Are models trained on the outputs treated as derivatives, and does that
+affect your fine-tuning plans?
+\item Is there an acceptable-use policy, and does it bind anyone who
+downloads the weights?
+\end{enumerate}
+\end{measurebox}
+
+\section{Keep the map dated}
+
+Licences change. One prominent family moved to Apache-2.0 with a page update
+in April 2026. A licence map written into prose will be wrong within a year.
+
+The map belongs in a data file with an as-of date and a short time-to-live,
+regenerated into the book at build time. That is how the accompanying
+repository handles it, and it is why the inventory in this book is generated
+rather than written.
+
+\begin{keytakeaways}
+\item Zero of the 60 most prominent open-weight models meet the Open Source
+AI Definition. Say \emph{open weight} and mean it.
+\item AI models are unlikely to be copyrightable, so model licences may
+function as contracts with enforceability problems.
+\item Unenforceable is not the same as ignorable: enterprises will comply
+because non-compliance risk is asymmetric.
+\item Territory exclusions, MaaS triggers, revenue caps and
+output-derivative clauses are the terms that decide whether a build is
+permitted.
+\item The licence map belongs in a dated data file, not in prose.
+\end{keytakeaways}
+
+\ledgernote{OSI Open Source AI Definition 1.0 and ATO 2026 (PRIMARY);
+Reuters Practical Law, 1 September 2026 (PRIMARY legal analysis);
+arXiv:2409.09041 on acceptable-use policies (PRIMARY). The licence table is
+SECONDARY and unverified against licence texts. See
+\code{research/licensing.md}.}

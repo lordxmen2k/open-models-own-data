@@ -1,0 +1,100 @@
+\chapter{The build-versus-buy tension}
+\label{ch:buildbuy}
+
+Two findings in this field point in opposite directions, both are recent, and
+neither source acknowledges the other. A book that picks one and quotes it is
+doing advocacy, not analysis.
+
+\section{The case for buying}
+
+MIT's Project NANDA reported in July 2025 that roughly 95 per cent of
+organisations were getting zero return from generative AI, with about 5 per
+cent of integrated pilots extracting millions in value. The report rests on a
+systematic review of more than 300 publicly disclosed initiatives, 52
+structured interviews and 153 senior-leader surveys, with a research period of
+January to June 2025.
+
+The finding that bears on build versus buy is more specific. Purchasing tools
+from specialised vendors and building partnerships succeeded about
+\prior{nanda_purchased_success} of the time, while internal builds succeeded
+\prior{nanda_internal_relative} as often. The report's lead author observed
+that almost everywhere the researchers went, enterprises were trying to build
+their own tool.
+
+\begin{trapbox}{Three reasons to read this carefully}
+First, the report describes itself as preliminary findings, and press
+accounts cited different sample counts than the report itself, a discrepancy
+that became part of the methodological criticism.
+
+Second, the report states that the correlation does not prove causation.
+Organisations that buy may be better at execution for reasons that have
+nothing to do with the buying.
+
+Third, Wing VC's own January 2026 report notes that other analysts consider
+the findings biased toward the authors' commercial solutions.
+\end{trapbox}
+
+\section{The case for building}
+
+McKinsey's 2026 survey, fielded and published in August 2026, found that
+nearly a third of respondents, \prior{mckinsey_built_instead_of_bought},
+reported their organisation had decided against buying one or more software
+products or features because they could be built internally with agentic
+coding tools.
+
+That is not a claim about AI model builds. It is a claim about software
+generally, and the mechanism is different: agentic coding tools have made
+internal construction cheap enough to change a procurement decision. It
+belongs in this chapter because it is the strongest recent evidence that
+"build it yourself" is regaining ground, and because it is routinely
+conflated with the question of whether to build an AI system.
+
+\section{What the outcome data says about the specific case}
+
+For AI systems built on open-weight models, the outcome evidence is
+unfavourable and comes from a single publisher.
+
+Futurum's October 2026 analysis reports that in-house open-weight builds
+achieved sustained ROI at scale in \prior{futurum_inhouse_roi_at_scale} of
+cases, against \prior{futurum_external_roi_at_scale} for external solutions.
+\prior{futurum_inhouse_no_traction} reported no traction at all. Among
+organisations not using open weights, \prior{futurum_nonusers_lack_skills}
+said they lacked the self-hosting and fine-tuning skills required, and
+self-hosting costs held up half of pilots.
+
+\begin{evidencebox}{How to hold these together}
+The honest position is that the evidence does not settle the question.
+
+Purchased AI tools have a better measured record than internal builds, from a
+preliminary report with a disclosed commercial interest. Internal software
+construction is rising because the tools got cheaper, from an annual survey
+that did not ask about AI model builds. Neither addresses the specific case of
+an open-weight model adapted to proprietary data, where the measured outcome
+is poor and the sample size is unpublished.
+\end{evidencebox}
+
+The practical consequence is that a build decision should not be justified by
+a general claim in either direction. It should be justified by the gates in
+chapter 4 and the arithmetic in chapter 5, applied to the specific workload.
+
+\begin{keytakeaways}
+\item Purchased tools and partnerships succeeded about
+\prior{nanda_purchased_success} of the time in MIT NANDA's research, with
+internal builds \prior{nanda_internal_relative} as often. The report is
+preliminary, the correlation is not causal, and its commercial interest is
+disclosed by a third party.
+\item \prior{mckinsey_built_instead_of_bought} of McKinsey respondents
+declined to buy software because it could be built internally. That is about
+software, not about AI model builds.
+\item For in-house open-weight builds specifically,
+\prior{futurum_inhouse_roi_at_scale} report sustained ROI at scale against
+\prior{futurum_external_roi_at_scale} for external solutions, from a survey
+whose sample size is not published.
+\item No source reconciles these. A build decision should rest on the
+workload's own gates and arithmetic, not on a general claim.
+\end{keytakeaways}
+
+\ledgernote{MIT NANDA July 2025 (PRIMARY, self-described preliminary);
+Fortune August 2025 (SECONDARY); McKinsey August 2026 (PRIMARY survey);
+Futurum October 2026 (VENDOR, sample size unpublished). See
+\code{research/source\_ledger.md}.}

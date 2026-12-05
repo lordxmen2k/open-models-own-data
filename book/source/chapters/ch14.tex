@@ -1,0 +1,89 @@
+\chapter{The dependency chain}
+\label{ch:chain}
+
+The techniques in chapters 12 and 13 are not a menu. They form a chain, and
+each link depends on the one before it.
+
+\section{The chain}
+
+\begin{enumerate}
+\item \textbf{Retrieval} supplies facts the model does not have and cannot
+be given reliably by weight updates.
+\item \textbf{Fine-tuning} shapes behaviour, format and tool reliability. It
+is a poor fact-injection mechanism and can increase hallucination when used as
+one.
+\item \textbf{Distillation} moves general capability into a smaller, cheaper
+student. It is capped by nothing except the teacher.
+\item \textbf{Verifiable-reward training} optimises against a checkable
+outcome, and requires the verifier to exist first.
+\end{enumerate}
+
+Every step up requires a stronger measurement discipline than the one before.
+
+\section{Why the chain, not the menu}
+
+The temptation is to pick a technique by cost or by novelty. Both fail,
+because the techniques answer different questions.
+
+A model that does not know your prices cannot be fixed by fine-tuning. A model
+that knows your prices and emits the wrong schema cannot be fixed by
+retrieval. A model that is too expensive to serve at your latency target is
+not fixed by either, but may be fixed by distillation. A model whose outputs
+cannot be checked cannot be improved by verifiable-reward training, because
+there is nothing to verify against.
+
+\begin{trapbox}{The measurement debt}
+The chain has a property that is easy to miss: you cannot skip a link and
+still get the benefit of a later one.
+
+An organisation that wants verifiable-reward training but has no golden set is
+not one step away. It is four steps away, and the first three are evaluation
+infrastructure that produces no visible improvement on its own.
+
+This is why the evaluation chapter sits in the middle of this book rather than
+at the end.
+\end{trapbox}
+
+\section{The book's thesis, stated plainly}
+
+The techniques that work are the ones that make correctness checkable.
+
+Retrieval makes attribution checkable. A golden set makes behaviour checkable.
+A verifier makes an outcome checkable. At every stage, the gain comes from the
+measurement, not from the model.
+
+\begin{evidencebox}{The through-line}
+Chapter 1: the production bar tests properties the demonstration cannot see.
+
+Chapter 7: a corpus that looks unusable is often unlockable, and the unlock
+pass is bounded and measurable.
+
+Chapter 9: the golden set is the prerequisite for everything downstream.
+
+Chapter 13: the strongest technique requires the verifier to already exist.
+
+Four findings, one argument. What separates a deployed system from a
+demonstration is the ability to check it.
+\end{evidencebox}
+
+\section{Where to start}
+
+If the chain is intact, start at the bottom. Inventory the corpus, classify
+it, run the unlock passes, build a golden set, measure retrieval, and only
+then consider whether fine-tuning or distillation is warranted.
+
+If the chain is broken, fix the break. An organisation with no evaluation
+harness should build one before it buys a second GPU.
+
+\begin{keytakeaways}
+\item The techniques form a dependency chain, not a menu.
+\item You cannot skip a link and still get the benefit of a later one.
+\item Each step up demands stronger measurement than the one before.
+\item The techniques that work are the ones that make correctness checkable.
+\item Fix a broken link before buying capacity. An organisation with no
+evaluation harness should build one before it buys a second GPU.
+\end{keytakeaways}
+
+\ledgernote{Synthesis of the sources in \code{research/technique\_selection.md}
+and \code{research/evaluation.md}. The chain is this book's argument, not a
+finding from any single source, and is labelled as such.}

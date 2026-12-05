@@ -34,6 +34,9 @@
 | `checking_review_burden_cited_confidence` | 49% | 2026-07-25 | Same as checking_demo_to_production_survival | Same preprint caveats. The 17-of-20 qualifier matters: the reduction does not hold universally. |
 | `checking_self_verification_latency` | 2.3 | 2026-07-25 | Same as checking_demo_to_production_survival | A ratio, not a share. Same preprint caveats. |
 | `rand_leadership_root_cause` | 84% | 2024-04-01 | Semi-structured interviews with experienced AI practitioners in industry and academia, conducted August to December 2023 | Fieldwork predates the generative AI wave entirely. The five root causes are structural and still widely cited, but the interview sample cannot speak to agentic or LLM-specific failure modes. No successor study was found. |
+| `checking_demo_bar_cleared` | 57 | 2026-07-25 | 72 configurations: six document-heavy workflows in regulated financial services, four model families, three tool configurations, three repeats each | A study-design count, not a rate. Same preprint caveats as checking_demo_to_production_survival. |
+| `checking_production_bar_cleared` | 32 | 2026-07-25 | Same as checking_demo_bar_cleared | A study-design count, not a rate. Same preprint caveats. |
+| `checking_demo_to_production_failure` | 44% | 2026-07-25 | Same as checking_demo_bar_cleared | DERIVED: the complement of checking_demo_to_production_survival, which the source states as 56.1%. Same preprint caveats. |
 
 Sources:
 

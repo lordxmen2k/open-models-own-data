@@ -1,0 +1,127 @@
+\chapter{Two bars, not one}
+\label{ch:twobars}
+
+A demonstration is not a deployment. The distinction sounds obvious and is
+routinely ignored, because the two are judged by different instruments and
+the second instrument is not in the room when the decision gets made.
+
+\section{What a demonstration actually tests}
+
+When an AI system is shown to a steering committee, the question being
+answered is whether it can produce a correct output on a chosen input, once.
+That is the demonstration bar. It is a reasonable bar for a prototype and a
+useless bar for a deployment.
+
+A production system has to satisfy four properties, and the demonstration
+tests only the first.
+
+\begin{enumerate}
+\item \textbf{Accuracy on the real distribution.} Not on a friendly case.
+\item \textbf{Reproducibility.} The same input yields the same answer often
+enough that a reviewer can trust a sample rather than an anecdote.
+\item \textbf{Verifiable attribution.} Every claim points at evidence that
+exists and can be checked.
+\item \textbf{A confidence signal that carries information.} The system can
+indicate when it is likely to be wrong, so a human can triage.
+\end{enumerate}
+
+The last three are structurally invisible at pilot stage. You cannot see
+reproducibility in a single run. You cannot see whether attribution holds
+until you check the citations. You cannot see whether a confidence signal
+carries information until you have enough cases to tell signal from noise.
+
+\begin{evidencebox}{The measurement}
+Six document-heavy workflows of the kind performed daily in regulated
+financial services were run across four model families and three tool
+configurations, three times each, producing 5,093 scored output elements
+across 72 configurations. Each configuration was assessed twice: against a
+demonstration bar, being a single correct run on a single case, and against a
+production bar requiring sustained accuracy, reproducibility across repeats,
+verifiable attribution, and a confidence signal that carries information.
+
+\prior{checking_demo_bar_cleared} of the 72 configurations cleared the
+demonstration bar. \prior{checking_production_bar_cleared} cleared the
+production bar.
+\end{evidencebox}
+
+That is a survival rate of \prior{checking_demo_to_production_survival}. The
+remaining \prior{checking_demo_to_production_failure} passed a demonstration
+and could not be placed in production.
+
+\section{Accuracy is implicated, but it is not the whole story}
+
+It would be convenient to conclude that the failures were simply accuracy
+failures and that a better model would have shipped. The data does not
+support that.
+
+Accuracy was implicated in 22 of the 25 failures, so accuracy is a real
+constraint and it would be wrong to claim otherwise. But three configurations
+failed with no accuracy problem at all, and reproducibility was the sole cause
+of failure more often than accuracy was. A system that is right most of the
+time and different every time you ask is not deployable in a regulated
+process, because a reviewer cannot check it by sampling.
+
+\begin{trapbox}{The wrong lesson}
+The tempting reading is that these systems need to be more accurate. The
+defensible reading is narrower and more useful: accuracy alone does not
+predict production readiness. The properties that decide readiness are the
+ones the pilot cannot see.
+\end{trapbox}
+
+\section{Review burden is the number nobody computes}
+
+The study's most consequential finding is not about failure at all. It is
+about cost.
+
+A tool that states no confidence requires review of
+\prior{checking_review_burden_no_confidence} of its output, because it gives
+a reviewer no basis for triage. Every line has to be read. Requiring the tool
+to cite its sources and state a confidence reduces that to
+\prior{checking_review_burden_cited_confidence}, while holding the residual
+error tolerance in most configurations.
+
+Halving the review burden is worth more than a percentage point of accuracy,
+because review burden is a recurring operating cost and accuracy is a
+one-time property of the model. This is the link between this chapter and
+chapter 15: the operating model is not a governance preference, it is an
+arithmetic consequence of whether the system can triage itself.
+
+\begin{measurebox}{Compute review burden before you commit}
+Take the daily volume you expect. Multiply by the share of output that will
+need human review. Multiply by the seconds a reviewer needs per item. Divide
+by 3,600. The result is the reviewer-hours per day the system demands.
+
+Compare that against the reviewer-hours you have. If the first number is
+larger, the system is not deployable at that autonomy level, whatever its
+accuracy.
+\end{measurebox}
+
+\section{The self-verification temptation}
+
+The obvious way to buy a confidence signal is to have the model check its own
+work. The study tested it.
+
+A self-verification pass cost \prior{checking_self_verification_latency} times
+the latency of the plain configuration, reached 44 per cent, and was the only
+configuration that failed to hold the error tolerance. Asking a system to
+grade its own work produces a number, but the number does not reliably
+separate right answers from wrong ones, and the cost is paid on every request.
+
+\begin{keytakeaways}
+\item A demonstration bar and a production bar are different instruments.
+The pilot tests accuracy once; production also requires reproducibility,
+verifiable attribution and an informative confidence signal.
+\item \prior{checking_demo_to_production_survival} of configurations that
+clear a demonstration also clear a production bar. The rest cannot be
+deployed.
+\item Accuracy was implicated in most failures, but reproducibility was the
+sole cause more often than accuracy was.
+\item Review burden falls from \prior{checking_review_burden_no_confidence}
+to \prior{checking_review_burden_cited_confidence} when a system cites its
+sources and states a confidence. That is an operating cost, not a benchmark.
+\item Self-verification is not a substitute for a confidence signal: it
+multiplies latency and was the only configuration that failed to hold the
+error tolerance.
+\end{keytakeaways}
+
+\ledgernote{arXiv:2607.28666, single-author preprint by an independent researcher, not peer-reviewed. The author states that real deployed tools differ in retrieval quality, chunking, orchestration, guardrails and human-in-the-loop design, none of which the study controls. See \code{research/failure\_mechanisms.md}.}

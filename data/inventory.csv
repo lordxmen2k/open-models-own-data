@@ -1,0 +1,4 @@
+name,family,release_date,parameters,licence,commercial_use,weights_available,source_url,archive_url,checksum,as_of,benchmark_entries
+# Every row requires a source_url, an as_of date and a licence verdict. No candidate
+# row met that bar during construction, so the file ships empty. See
+# docs/not-verified.md. Do not add a row without a source.

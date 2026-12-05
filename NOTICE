@@ -1,0 +1,10 @@
+open-models-own-data
+
+Copyright 2026 Tico Internet LLC
+
+Licensed under the Apache License, Version 2.0.
+
+This product includes software developed at Tico Internet LLC.
+
+Third-party data referenced by this repository is cited in data/ and docs/
+with source URLs and as_of dates. No third-party code is vendored.

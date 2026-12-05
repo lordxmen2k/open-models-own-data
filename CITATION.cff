@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: open-models-own-data
+message: Evidence layer for a book on adapting open-weight models to business data.
+type: software
+authors:
+  - name: Tico Internet LLC
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-05"

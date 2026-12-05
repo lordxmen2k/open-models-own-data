@@ -1,0 +1,28 @@
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, so a time-to-live expiry surfaces even when nobody touches the repo.
+    - cron: "0 6 * * 1"
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dated claims within their class time-to-live
+        run: python3 tools/check_asof.py
+      - name: Generated tables are current
+        run: |
+          python3 tools/build_tables.py
+          git diff --exit-code docs/tables.md
+      - name: Editorial contract
+        run: python3 tools/verify.py
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v

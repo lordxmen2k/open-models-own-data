@@ -1,0 +1,271 @@
+{
+  "_meta": {
+    "description": "Rented datacentre GPU tier. No figure here was measured: this repository was built in a sandbox with no GPU. Every entry carries a source URL, an as_of date and a ttl_class.",
+    "known_conflicts": [
+      {
+        "field": "gpus.b200.vram_gb",
+        "values": [
+          180,
+          192
+        ],
+        "note": "NVIDIA's B200 datasheet gives 180 GB HBM3e (reported via hpc-ai.com and getdeploying.com). The gpu.ai price index lists 192 GB. Unresolved. The lower figure is used because it comes from the vendor datasheet; verify before relying on either.",
+        "as_of": "2026-12-03"
+      }
+    ],
+    "ttl_classes": "data/ttl_classes.json"
+  },
+  "gpus": [
+    {
+      "id": "h100_sxm",
+      "name": "NVIDIA H100 SXM 80GB",
+      "vram_gb": 80,
+      "price_usd_per_gpu_hour": {
+        "low": 2.69,
+        "median": 4.94,
+        "high": 12.29,
+        "spread_ratio": 4.57,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "population": "72 rates across 12 cloud providers, normalised on-demand",
+        "source_title": "Cloud GPU Pricing 2026: Compare Hourly Rates by Provider",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 5.27,
+        "community": 5.45,
+        "market_range": [
+          3.93,
+          12.29
+        ],
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      },
+      "caveat": "A 4.57x spread between the cheapest and most expensive on-demand rate for the same GPU is the single largest cost variable in this tier."
+    },
+    {
+      "id": "h100_pcie",
+      "name": "NVIDIA H100 PCIe 80GB",
+      "vram_gb": 80,
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 2.66,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      },
+      "caveat": "Community rate not listed."
+    },
+    {
+      "id": "h200_sxm",
+      "name": "NVIDIA H200 SXM 141GB",
+      "vram_gb": 141,
+      "spec": {
+        "memory_type": "HBM3e",
+        "bandwidth_tb_s": 4.8,
+        "fp8_tensor_tflops": 3958,
+        "fp16_tensor_tflops": 1979,
+        "tdp_w_max": 700,
+        "nvlink_gb_s": 900,
+        "ttl_class": "hardware_spec",
+        "as_of": "2026-12-03",
+        "source_title": "NVIDIA H200 GPU",
+        "source_url": "https://www.nvidia.com/en-us/data-center/h200/",
+        "caveat": "Vendor page marks these as preliminary specifications."
+      },
+      "price_usd_per_gpu_hour": {
+        "low": 3.59,
+        "median": 5.4,
+        "high": 10.6,
+        "spread_ratio": 2.95,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Cloud GPU Pricing 2026",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 5.36,
+        "community": 4.31,
+        "market_range": [
+          4.97,
+          12.99
+        ],
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      }
+    },
+    {
+      "id": "b200",
+      "name": "NVIDIA B200",
+      "vram_gb": 180,
+      "spec": {
+        "memory_type": "HBM3e",
+        "bandwidth_tb_s": 7.7,
+        "fp8_tensor_tflops": 9000,
+        "fp4_tensor_tflops": 18000,
+        "nvlink_gb_s": 1800,
+        "ttl_class": "hardware_spec",
+        "as_of": "2026-12-03",
+        "source_title": "NVIDIA B200 GPU: Architecture, GB200 Comparison, and Practical Considerations for AI Teams",
+        "source_url": "https://hpc-ai.com/blog/B200-Practical-Considerations-for-AI-Teams",
+        "caveat": "Third-party page citing the NVIDIA datasheet. See _meta.known_conflicts: a price index lists 192 GB."
+      },
+      "price_usd_per_gpu_hour": {
+        "low": 5.98,
+        "median": 8.99,
+        "high": 14.38,
+        "spread_ratio": 2.4,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Cloud GPU Pricing 2026",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "reserved_usd_per_gpu_hour": {
+        "12mo": 7.43,
+        "24mo": 5.77,
+        "36mo": 4.11,
+        "60mo": 3.7,
+        "lowest_published_36mo": 3.79,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Reserved GPU Pricing 2026: B200, B300 and GB300 NVL72 by Term",
+        "source_url": "https://gpurentals.ai/reserved-gpu-pricing/",
+        "caveat": "Lowest published 36-month rates are about 30% below the cheapest on-demand rate."
+      }
+    },
+    {
+      "id": "l40s",
+      "name": "NVIDIA L40S 48GB",
+      "vram_gb": 48,
+      "price_usd_per_gpu_hour": {
+        "low": 0.79,
+        "median": 1.5,
+        "high": 3.77,
+        "spread_ratio": 4.77,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Cloud GPU Pricing 2026",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 1.31,
+        "community": 0.46,
+        "market_range": [
+          1.24,
+          2.5
+        ],
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      },
+      "caveat": "Highest price spread of any GPU in this tier at 4.77x."
+    },
+    {
+      "id": "a100_80",
+      "name": "NVIDIA A100 80GB",
+      "vram_gb": 80,
+      "price_usd_per_gpu_hour": {
+        "low": 1.19,
+        "median": 3.11,
+        "high": 5.07,
+        "spread_ratio": 4.27,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Cloud GPU Pricing 2026",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 1.33,
+        "community": 0.97,
+        "market_range": [
+          2.21,
+          5.12
+        ],
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      }
+    },
+    {
+      "id": "rtx_pro_6000",
+      "name": "NVIDIA RTX PRO 6000 96GB",
+      "vram_gb": 96,
+      "price_usd_per_gpu_hour": {
+        "low": 1.6,
+        "median": 2.25,
+        "high": 5.42,
+        "spread_ratio": 3.39,
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "Cloud GPU Pricing 2026",
+        "source_url": "https://www.economize.cloud/resources/gpu/pricing/"
+      },
+      "price_floor_usd_per_gpu_hour": {
+        "secured": 2.03,
+        "community": 1.68,
+        "market_range": [
+          2.5,
+          5.5
+        ],
+        "ttl_class": "price",
+        "as_of": "2026-12-03",
+        "source_title": "GPU Cloud Price Index",
+        "source_url": "https://gpu.ai/gpu-price-index"
+      }
+    }
+  ],
+  "throughput_benchmarks": [
+    {
+      "id": "spheron_h100_llama33_70b_fp8",
+      "hardware": "Single H100 SXM5 80GB",
+      "model": "meta-llama/Llama-3.3-70B-Instruct",
+      "precision": "FP8",
+      "methodology": "Async client, 200 prompts, 512 average input tokens, 256 average output tokens, four concurrency levels",
+      "ttl_class": "benchmark",
+      "as_of": "2026-12-04",
+      "source_title": "LLM Inference Optimization: vLLM vs TensorRT-LLM vs SGLang Decision Framework (2026)",
+      "source_url": "https://www.spheron.network/blog/llm-inference-optimization-2026/",
+      "caveat": "Vendor-published benchmark on the vendor's own hardware. Not independently reproduced. The same post records the H100 rate at $5.01/hr on 13 Aug 2026 and $2.96/hr on 4 Dec 2026, so any cost-per-token derived from it is rate-dependent.",
+      "engines": [
+        {
+          "engine": "vLLM",
+          "version": "0.18.0",
+          "output_tok_s": {
+            "1": 120,
+            "10": 650,
+            "50": 1850,
+            "100": 2400
+          },
+          "ttft_p50_ms_at_50": 380,
+          "cold_start": "~62 seconds"
+        },
+        {
+          "engine": "TensorRT-LLM",
+          "version": "1.2.0",
+          "output_tok_s": {
+            "1": 130,
+            "10": 710,
+            "50": 2100,
+            "100": 2780
+          },
+          "ttft_p50_ms_at_50": 340,
+          "cold_start": "~28 minutes (one-time compile)"
+        },
+        {
+          "engine": "SGLang",
+          "version": null,
+          "output_tok_s": {
+            "50": 1920
+          },
+          "ttft_p50_ms_at_50": 360,
+          "cold_start": "~58 seconds"
+        }
+      ]
+    }
+  ]
+}

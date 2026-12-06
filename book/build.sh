@@ -17,7 +17,11 @@ fi
 # 1. the manuscript must take its numbers from data/
 python3 build/make_macros.py || exit 1
 
-# 2. the lint gate and the body generator
+# 2. the figures, which the manuscript embeds and which refuse to be
+#    written if any two text blocks overlap
+python3 build/make_figures.py || exit 1
+
+# 3. the lint gate and the body generator
 python3 build/lint_tex.py --fix || exit 1
 python3 build/make_body.py || exit 1
 

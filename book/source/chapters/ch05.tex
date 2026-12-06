@@ -61,6 +61,16 @@ year. Reserving capacity against a falling price curve is a different risk
 from reserving it against a rising one.
 \end{trapbox}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{breakeven.pdf}
+\caption{Break-even GPU load by setup. An owned card priced at power only
+breaks even at about 1 per cent; a large mixture-of-experts model on rented
+datacentre GPUs never does. Past 100 per cent the API is cheaper at any
+utilisation.}
+\label{fig:breakeven}
+\end{figure}
+
 \section{Where the arithmetic favours owning}
 
 The asymmetry in the break-even table is the most under-reported result in

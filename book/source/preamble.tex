@@ -44,6 +44,7 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
@@ -61,6 +62,24 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{0pt}
 \linespread{1.06}
+
+% ---- Narrow-measure typography ------------------------------------------
+%  A 4.66in measure with long technical words makes TeX either stretch the
+%  interword spaces or break words at ugly points. Prefer looser spacing over
+%  bad breaks: allow an emergency stretch, raise tolerance, and make
+%  hyphenation costly enough that it is a last resort.
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\hyphenpenalty=300
+\exhyphenpenalty=300
+\raggedbottom
+
+% ---- Table columns that fill the measure and never justify --------------
+%  Fixed p{} widths overflow a narrow trim as soon as the columns are sized
+%  by hand. Y is an X column that takes whatever the measure allows, set
+%  ragged right so a narrow cell does not stretch its word spaces.
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}p{0.28\linewidth}}
 \color{ink}
 \setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=4pt,parsep=0pt}
 \setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=4pt,parsep=0pt}
@@ -115,20 +134,20 @@
 }
 
 \newenvironment{trapbox}[1]
-  {\boxhead{trapbg}{accent}{Trap: #1}\bgroup\small\color{ink}}
-  {\egroup\boxfoot{accent}}
+  {\boxhead{trapbg}{accent}{Trap: #1}\bgroup\small\color{ink}\raggedright}
+  {\par\egroup\boxfoot{accent}}
 
 \newenvironment{evidencebox}[1]
-  {\boxhead{evbg}{cool}{Evidence: #1}\bgroup\small\color{ink}}
-  {\egroup\boxfoot{cool}}
+  {\boxhead{evbg}{cool}{Evidence: #1}\bgroup\small\color{ink}\raggedright}
+  {\par\egroup\boxfoot{cool}}
 
 \newenvironment{measurebox}[1]
-  {\boxhead{workbg}{muted}{How to measure it: #1}\bgroup\small\color{ink}}
-  {\egroup\boxfoot{rule}}
+  {\boxhead{workbg}{muted}{How to measure it: #1}\bgroup\small\color{ink}\raggedright}
+  {\par\egroup\boxfoot{rule}}
 
 \newenvironment{workedbox}[1]
-  {\boxhead{workbg}{accentdim}{Worked example: #1}\bgroup\small\color{ink}}
-  {\egroup\boxfoot{rule}}
+  {\boxhead{workbg}{accentdim}{Worked example: #1}\bgroup\small\color{ink}\raggedright}
+  {\par\egroup\boxfoot{rule}}
 
 \newenvironment{keytakeaways}
   {\par\vspace{8pt}%
@@ -136,6 +155,12 @@
    \par\vspace{3pt}\noindent{\color{cool}\rule{\linewidth}{0.6pt}}%
    \par\vspace{4pt}\begin{itemize}\small}
   {\end{itemize}\par\vspace{4pt}\noindent{\color{rule}\rule{\linewidth}{0.4pt}}\par}
+
+% ---- Figures -----------------------------------------------------------
+\usepackage[font=small,labelfont={bf,sf},textfont={sf}]{caption}
+\captionsetup{skip=6pt}
+\setlength{\textfloatsep}{14pt}
+\setlength{\intextsep}{14pt}
 
 % ---- Table furniture ---------------------------------------------------
 \renewcommand{\arraystretch}{1.22}
@@ -150,4 +175,6 @@
 
 % ---- Utility -----------------------------------------------------------
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\ledgernote}[1]{\par\vspace{5pt}{\footnotesize\color{muted}\sffamily Evidence: #1}\par}
+% Small print in a narrow measure stretches badly when justified, so the
+% evidence note and the box bodies are set ragged right.
+\newcommand{\ledgernote}[1]{\par\vspace{5pt}{\footnotesize\color{muted}\sffamily\raggedright Evidence: #1\par}}

@@ -36,7 +36,8 @@ to be worth checking.
 
 \begin{center}
 \small
-\begin{tabular}{p{1.9in}p{1.3in}p{1.5in}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{YYY}
 \toprule
 \tabhead{Task} & \tabhead{RL-tuned open model} & \tabhead{Best out-of-box baseline} \\
 \midrule
@@ -44,7 +45,7 @@ to be worth checking.
 \tabcell{Legal reasoning accuracy} & \tabcell{83.6\%} & \tabcell{79.6\%} \\
 \tabcell{Hallucination on unanswerable questions} & \tabcell{21\%} & \tabcell{49\%} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \noindent Across model variants the training yielded 17 to 29 percentage points
@@ -71,7 +72,8 @@ harness cannot use the strongest available lever.
 
 \begin{center}
 \small
-\begin{tabular}{p{1.3in}p{1.7in}p{1.75in}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{YYY}
 \toprule
 \tabhead{Technique} & \tabhead{What it changes} & \tabhead{What it demands} \\
 \midrule
@@ -80,7 +82,7 @@ harness cannot use the strongest available lever.
 \tabcell{Distillation} & \tabcell{Where capability lives} & \tabcell{A stronger teacher, compute budget} \\
 \tabcell{Verifiable rewards} & \tabcell{What the model optimises for} & \tabcell{A verifier that already exists} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \begin{keytakeaways}

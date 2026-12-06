@@ -12,7 +12,8 @@ determine the plan.
 
 \begin{center}
 \small
-\begin{tabular}{p{1.5in}p{2.1in}p{1.35in}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{YYY}
 \toprule
 \tabhead{Bucket} & \tabhead{Examples} & \tabhead{First move} \\
 \midrule
@@ -23,8 +24,17 @@ determine the plan.
 \tabcell{Needs code analysis} & \tabcell{Legacy source} & \tabcell{Source analysis and summary} \\
 \tabcell{Blocked} & \tabcell{No permission, no owner, encrypted} & \tabcell{Fix organisationally} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{corpus_buckets.pdf}
+\caption{The three buckets and the first move for each. Drawn without
+proportions, because no source gives a typical split for a real corpus and
+drawing one would invent a number.}
+\label{fig:buckets}
+\end{figure}
 
 \section{Read the three ratios}
 

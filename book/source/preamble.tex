@@ -11,6 +11,7 @@
 \newcommand{\bookEdition}{2026 First Edition}
 \newcommand{\bookLicense}{Apache License 2.0}
 \newcommand{\bookDOI}{10.5281/zenodo.24864701}
+\newcommand{\bookRepo}{github.com/lordxmen2k/open-models-own-data}
 \newcommand{\bookFactsDate}{5 December 2026}
 \newcommand{\bookCopyright}{2026}
 
@@ -144,6 +145,10 @@
 \newenvironment{measurebox}[1]
   {\boxhead{workbg}{muted}{How to measure it: #1}\bgroup\small\color{ink}\raggedright}
   {\par\egroup\boxfoot{rule}}
+
+\newenvironment{notebox}[1]
+  {\boxhead{workbg}{cool}{Note: #1}\bgroup\small\color{ink}\raggedright}
+  {\par\egroup\boxfoot{cool}}
 
 \newenvironment{workedbox}[1]
   {\boxhead{workbg}{accentdim}{Worked example: #1}\bgroup\small\color{ink}\raggedright}
